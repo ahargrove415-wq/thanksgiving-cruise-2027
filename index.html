@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thanksgiving 2027 Cruise List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: casual, like a parts list a friend made you
+   IDEA: same color-coded list as the All-White Setup page, ships instead of PCs
+   PICTURE: the live cost list itself, with chips up top
+   COLOUR and TYPE: one solid color per ship, Archivo + Figtree, as before
+   LAYOUT: one centered column, ship banners, tinted cost groups, totals */
+:root{
+  --bg:#F5F4FA; --surface:#FFFFFF; --fg:#1C1A2E; --muted:#5F5C78; --line:#E2E0EE;
+  --warn:#C2410C; --warn-bg:#FFF2E8; --on-accent:#FFFFFF; --accent:#534AB7;
+  --good:#15803D; --good-bg:#E6F5EA;
+  --display:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#13121F; --surface:#1C1B2C; --fg:#EDECF7; --muted:#A6A3C0; --line:#2F2D46;
+  --warn:#FDBA74; --warn-bg:#3A1F0C; --accent:#A69CF4; --good:#86EFAC; --good-bg:#12301D; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#13121F; --surface:#1C1B2C; --fg:#EDECF7; --muted:#A6A3C0; --line:#2F2D46;
+  --warn:#FDBA74; --warn-bg:#3A1F0C; --accent:#A69CF4; --good:#86EFAC; --good-bg:#12301D; color-scheme:dark }
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45;overflow-x:clip;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:calc(28px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:6px}
+.top{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+.top-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.top h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,5vw,34px);letter-spacing:-.01em;margin:0;line-height:1.05;text-wrap:balance}
+.lede{margin:6px 0 0;color:var(--muted);max-width:58ch}
+.top-row>div:first-child{flex:1 1 360px}
+.gt{text-align:right;margin-left:auto}
+.gt-n{font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,38px);color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.gt-s{font-size:12px;color:var(--muted);margin-top:4px}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.chip{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;text-decoration:none;
+  background:color-mix(in srgb,var(--pc) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--pc) 30%,var(--surface))}
+.chip:hover{background:color-mix(in srgb,var(--pc) 18%,var(--surface))}
+.chip-dot{width:10px;height:10px;border-radius:50%;background:var(--pc)}
+.chip-l{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.25}
+.chip-v{font-family:var(--display);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.controls{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.ctl{display:flex;flex-direction:column;gap:6px}
+.ctl-l{font-size:12.5px;font-weight:700;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 14px var(--body);min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{color:#13121F}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .seg button[aria-pressed="true"]{color:#13121F} }
+.key{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.key .k-warn{color:var(--warn)}
+.phase{display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
+.pbanner{background:var(--pc);color:var(--on-accent);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.picon{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex-shrink:0}
+.ptext{flex:1}
+.ptext h2{font-family:var(--display);font-weight:800;font-size:19px;margin:0}
+.ptext p{margin:2px 0 0;font-size:12.5px;opacity:.92}
+.pamt{font-family:var(--display);font-weight:800;font-size:21px;font-variant-numeric:tabular-nums;flex-shrink:0;text-align:right}
+.pamt small{display:block;font-family:var(--body);font-weight:600;font-size:11px;opacity:.9}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gl{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.gl b{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.gl span{font-size:13.5px}
+.cats{display:flex;flex-direction:column;gap:12px}
+.cat{background:color-mix(in srgb,var(--cc) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--cc) 18%,var(--surface));
+  border-left:4px solid var(--cc);border-radius:10px;padding:12px 14px 10px}
+.chead{display:flex;align-items:center;gap:9px;padding-bottom:8px;border-bottom:1px solid color-mix(in srgb,var(--cc) 18%,var(--surface))}
+.cicon{width:26px;height:26px;border-radius:7px;background:var(--cc);color:#fff;display:grid;place-items:center;flex-shrink:0}
+.chead h3{flex:1;margin:0;font-size:14px;font-weight:700}
+.ccount{font-size:11.5px;color:var(--muted)}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--cc) 10%,var(--surface))}
+.item:last-child{border-bottom:none}
+.num{width:24px;height:24px;border-radius:50%;background:var(--pc);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums;margin-top:1px}
+.iname{display:block;font-weight:600;font-size:14px;line-height:1.3}
+.qty{display:block;font-size:12px;font-weight:600;color:color-mix(in srgb,var(--cc) 62%,var(--fg));margin-top:1px}
+.inote{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.iwarn{margin:5px 0 0;font-size:12.5px;font-weight:600;color:var(--warn);background:var(--warn-bg);border-radius:6px;padding:5px 8px}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:1px;
+  background:color-mix(in srgb,var(--cc) 16%,var(--surface));color:color-mix(in srgb,var(--cc) 62%,var(--fg))}
+.pill.free{background:var(--good-bg);color:var(--good)}
+.cfoot{display:flex;justify-content:space-between;gap:12px;margin-top:6px;padding-top:8px;border-top:1.5px solid color-mix(in srgb,var(--cc) 28%,var(--surface));font-size:12.5px;font-weight:700}
+.cfoot span:first-child{color:var(--muted)}
+.cfoot-n{font-variant-numeric:tabular-nums}
+.ptotal{background:var(--pc);color:#fff;border-radius:10px;padding:11px 16px;display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:14px;flex-wrap:wrap}
+.ptotal span:last-child{font-family:var(--display);font-size:18px;font-variant-numeric:tabular-nums}
+.ptax{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);padding:0 4px}
+.ptax b{color:var(--fg);font-variant-numeric:tabular-nums}
+.kids{font-size:13.5px;background:var(--surface);border:1px dashed color-mix(in srgb,var(--pc) 45%,var(--surface));border-radius:10px;padding:10px 12px}
+.kids b{color:color-mix(in srgb,var(--pc) 70%,var(--fg))}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;scroll-margin-top:16px}
+.panel h2{font-family:var(--display);font-size:17px;margin:0 0 8px}
+.fine{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;color:var(--muted);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pc);margin-right:6px;vertical-align:baseline}
+.also{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.also li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.also b{display:block}
+.tips{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:13.5px}
+.sources{margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.sources a{text-underline-offset:2px;overflow-wrap:anywhere}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.vhead h2{margin:0}
+.ghost,.btn{font:600 14px var(--body);min-height:44px;padding:0 16px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+.ghost{border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.btn{border:1px solid var(--pc,var(--accent));background:var(--pc,var(--accent));color:#fff}
+.vlist{list-style:none;margin:4px 0 10px;padding:0;display:flex;flex-direction:column;gap:10px}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 12px;border-radius:10px;
+  border:1px solid color-mix(in srgb,var(--pc) 30%,var(--surface));background:color-mix(in srgb,var(--pc) 6%,var(--surface))}
+.vrow.lead{border-color:var(--pc);box-shadow:0 0 0 1px var(--pc) inset}
+.vname{font-weight:700;font-size:14px}
+.vname small{font-weight:600;color:var(--muted);font-size:12px;margin-left:4px}
+.vbar{grid-column:1/-1;height:10px;border-radius:99px;background:color-mix(in srgb,var(--pc) 12%,var(--surface));overflow:hidden;display:flex}
+.vbar i{display:block;height:100%;background:var(--pc);transition:width .4s ease}
+.vbar i+i{opacity:.45}
+.vwho{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin:0}
+.vcount{font-family:var(--display);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vbtns{display:flex;gap:8px;align-items:center}
+.how{font-size:13.5px;margin:6px 0}
+.how summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{content:'▸';margin-right:8px;color:var(--muted)}
+.how[open] summary::before{content:'▾'}
+.how p{margin:6px 0}
+.textvote{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.textvote h3{margin:0 0 8px;font-size:15px}
+.tv-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tv-row label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.tv-row input,.tv-row select{font:16px var(--body);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.tv-msg{margin:10px 0;padding:10px 12px;border-radius:8px;background:var(--bg);font-size:14px}
+.tv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.tally{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tally li{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.tally li span{flex:1}
+.tally b{min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.tally button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:700 18px var(--body);cursor:pointer}
+.shipvote{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:560px){.tv-row{grid-template-columns:1fr}.vrow{grid-template-columns:minmax(0,1fr)}.vbtns{justify-content:space-between}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+@media (max-width:760px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.glance{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .chips{grid-template-columns:1fr}.chip{flex-direction:row;align-items:center;gap:10px}.chip-v{margin-left:auto}
+  .gt{text-align:left}.pbanner{flex-wrap:wrap}.pamt{width:100%;text-align:right;margin-top:-4px}
+}
+@media (max-width:600px){
+  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font-size:12px;font-weight:700}
+  .stack td.n{text-align:start}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-row">
+      <div>
+        <h1>Thanksgiving 2027 Cruise List</h1>
+        <p class="lede">Every 5 to 7 night cruise I could find leaving San Diego or LA over Thanksgiving week (Thanksgiving is Thu, Nov 25, 2027), with the whole cost broken down: fare, tips, flights from Atlanta, and the fun stuff.</p>
+      </div>
+      <div class="gt"><div class="gt-n" id="gt-n">—</div><div class="gt-s" id="gt-s">Cheapest all-in</div></div>
+    </div>
+    <nav class="chips" id="chips" aria-label="All-in totals by ship"></nav>
+    <div class="controls">
+      <div class="ctl"><span class="ctl-l" id="ppl-l">How many people</span>
+        <div class="seg" role="group" aria-labelledby="ppl-l" id="ppl"><button data-v="2" aria-pressed="true">2</button><button data-v="3" aria-pressed="false">3</button><button data-v="4" aria-pressed="false">4</button></div></div>
+      <div class="ctl"><span class="ctl-l" id="cab-l">Cabin type</span>
+        <div class="seg" role="group" aria-labelledby="cab-l" id="cab"><button data-v="inside" aria-pressed="true">Inside</button><button data-v="ocean" aria-pressed="false">Ocean view</button><button data-v="balcony" aria-pressed="false">Balcony</button></div></div>
+    </div>
+    <div class="key"><span>Everyone shares one cabin.</span><span><b class="k-warn">Orange notes</b> are heads-ups.</span><span><b>Est.</b> means my guess, not a quoted price.</span><span>Prices checked Nov 29, 2026.</span></div>
+  </header>
+
+  <section class="panel vote" id="vote">
+    <div class="vhead"><h2>Vote for the cruise</h2><button type="button" class="ghost" id="v-refresh">Refresh votes</button></div>
+    <p class="fine" id="v-status">Loading votes from GitHub…</p>
+    <ol class="vlist" id="vlist"></ol>
+    <details class="how"><summary>How GitHub voting works</summary>
+      <p>Tap <b>Vote</b> next to a ship. GitHub opens with your vote filled in, so just tap <b>Create</b> (on a computer it says <b>Submit new issue</b>). Your vote shows up here within a minute. Changed your mind? Vote again, and only your newest vote counts. You need a free GitHub account.</p>
+    </details>
+    <div class="textvote" id="textvote">
+      <h3>No GitHub? Vote by text</h3>
+      <div class="tv-row">
+        <label>Your name<input id="tv-name" type="text" autocomplete="given-name" placeholder="e.g. Grandpa"></label>
+        <label>Your pick<select id="tv-ship"></select></label>
+      </div>
+      <p class="tv-msg" id="tv-msg"></p>
+      <div class="tv-btns"><a class="btn" id="tv-sms" href="#">Text my vote</a><button type="button" class="ghost" id="tv-copy">Copy message</button></div>
+      <p class="fine" style="margin:8px 0 0">Text it to whoever is planning the trip. Text votes aren't added to the tally above automatically.</p>
+    </div>
+    <details class="how" id="tally"><summary>Planning the trip? Add the text votes you got</summary>
+      <p class="fine" style="margin:8px 0">These only save on this phone or computer, so nobody else sees them. They show up as the lighter part of each bar.</p>
+      <ul class="tally" id="tally-list"></ul>
+    </details>
+  </section>
+
+  <div id="ships"></div>
+
+  <section class="panel" id="compare">
+    <h2>Side by side</h2>
+    <p class="fine" id="cmp-sub">For 2 people in an inside cabin. Must-pay is the cruise plus getting there. All-in adds soda, Wi-Fi and excursions.</p>
+    <table class="stack"><thead><tr><th>Ship</th><th>Leaves</th><th>Thanksgiving Day</th><th class="n">Must-pay</th><th class="n">All-in</th><th class="n">Per person</th></tr></thead><tbody id="cmp"></tbody></table>
+  </section>
+
+  <section class="panel">
+    <h2>Also leaving that week (didn't make the cut)</h2>
+    <ul class="also">
+      <li><b>Carnival Legend · 6 nights · Sun Nov 21 – Sat Nov 27 · Long Beach</b>Cabo and Ensenada, from $759 per person for an inside cabin with taxes. It's the cheapest one, but the ship is from 2002 and not one of the newer ones.</li>
+      <li><b>Carnival Panorama · 8 nights · Sat Nov 20 – Sun Nov 28 · Long Beach</b>Newer ship (2019) with four Mexican ports, but it's one night over your 7-night limit.</li>
+      <li><b>Crown Princess · 5 nights · Tue Nov 23 – Sun Nov 28 · Los Angeles</b>A West Coast getaway to Santa Barbara, San Diego and Ensenada. It's an older ship, and I couldn't find a price for it yet.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Things to know</h2>
+    <ul class="tips">
+      <li><b>People 3 and 4 are priced like people 1 and 2.</b> Kids sharing your cabin usually cost less, so the 3- and 4-person totals are a worst case. Get a real quote for your group.</li>
+      <li><b>Flights are the biggest guess.</b> Atlanta to San Diego normally runs about $340 to $617 round trip, and Thanksgiving week sits at the high end, so I used $550 each. Disney and Norwegian both come back on the Sunday after Thanksgiving, which is one of the busiest flying days of the year.</li>
+      <li><b>Fly in the day before.</b> Every total includes one hotel night, because a delayed flight on sailing day can mean missing the ship.</li>
+      <li><b>Bring passports if you can.</b> These are round-trip cruises from the U.S., so a birth certificate and photo ID usually work, but a passport makes it much easier to fly home from Mexico if something goes wrong.</li>
+      <li><b>Tips get added to your onboard bill daily.</b> You can prepay them before the trip so there's no surprise at the end.</li>
+      <li><b>Not included:</b> specialty restaurants, alcohol, photos, souvenirs, travel insurance, and parking or rides at home in Atlanta.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Sources</h2>
+    <p class="fine">Fares are per person with taxes and fees, for two people sharing a cabin, unless a note says otherwise. Fares change daily.</p>
+    <ol class="sources">
+      <li><a href="https://www.cruisetimetables.com/cruisesondisneywonder-nov2027.html" target="_blank" rel="noopener">Disney Wonder, Nov 2027 schedule and prices (Cruise Timetables)</a></li>
+      <li><a href="https://www.cruisetimetables.com/fromsandiegocalifornia-23nov2027.html" target="_blank" rel="noopener">Disney Wonder Nov 23, 2027 cabin prices (Cruise Timetables)</a></li>
+      <li><a href="https://www.affordabletours.com/cruises/s/196094271123" target="_blank" rel="noopener">Disney Wonder Nov 23, 2027, from $1,700 with taxes (AffordableTours)</a></li>
+      <li><a href="https://disneycruise.disney.go.com/specialty-cruises/very-merrytime-cruises/thanksgiving-at-sea/" target="_blank" rel="noopener">Thanksgiving at Sea (Disney Cruise Line)</a></li>
+      <li><a href="https://www.cruisetimetables.com/fromsandiegocalifornia-20nov2027.html" target="_blank" rel="noopener">Koningsdam Nov 20, 2027 itinerary and prices (Cruise Timetables)</a></li>
+      <li><a href="https://www.affordabletours.com/cruises/s/183169271120" target="_blank" rel="noopener">Koningsdam Nov 20, 2027, from $988 with taxes (AffordableTours)</a></li>
+      <li><a href="https://www.taoticket.com/en_AU/co/holland-america-line/croc/402/M7R07E" target="_blank" rel="noopener">Koningsdam Nov 20, 2027 day by day (Taoticket)</a></li>
+      <li><a href="https://www.icruise.com/itineraries/7-night-mexican-riviera-cruise_norwegian-encore_11-21-2027.html" target="_blank" rel="noopener">Norwegian Encore Nov 21, 2027 rates and itinerary (iCruise)</a></li>
+      <li><a href="https://www.taoticket.com/en_US/co/norwegian-cruise-line/na/norwegian-encore/november-2027" target="_blank" rel="noopener">Norwegian Encore Nov 2027 prices (Taoticket)</a></li>
+      <li><a href="https://cruisesheet.com/princess-discovery-7-night-los-angeles-roundtrip-november-20-2027/balcony" target="_blank" rel="noopener">Discovery Princess Nov 20, 2027 prices (CruiseSheet)</a></li>
+      <li><a href="https://www.cruisecheap.com/itineraries/7-night-mexican-riviera-holiday-cruise_discovery-princess_11-20-2027.html?tab=tours" target="_blank" rel="noopener">Discovery Princess Nov 20, 2027 itinerary (CruiseCheap)</a></li>
+      <li><a href="https://m.icruise.com/itineraries/7-night-mexican-riviera-cruise_navigator-of-the-seas_11-19-2027.html" target="_blank" rel="noopener">Navigator of the Seas Nov 19, 2027 rates (iCruise)</a></li>
+      <li><a href="https://www.cruisecheap.com/itineraries/7-night-mexican-riviera-cruise_navigator-of-the-seas_11-19-2027.html" target="_blank" rel="noopener">Navigator of the Seas Nov 19, 2027 itinerary (CruiseCheap)</a></li>
+      <li><a href="https://www.cruisetimetables.com/los-angeles-california-cruise-ship-schedule-2027.html" target="_blank" rel="noopener">Los Angeles 2027 cruise ship schedule (Cruise Timetables)</a></li>
+      <li><a href="https://www.cruisetimetables.com/san-diego-california-cruise-ship-schedule-2027.html" target="_blank" rel="noopener">San Diego 2027 cruise ship schedule (Cruise Timetables)</a></li>
+      <li><a href="https://www.cruisecheap.com/itineraries/6-night-mexican-riviera-from-long-beach-(los-angeles)-cruise_carnival-legend_11-21-2027.html" target="_blank" rel="noopener">Carnival Legend Nov 21, 2027 (CruiseCheap)</a></li>
+      <li><a href="https://gangwaze.com/cruise-lines/carnival-cruise-lines/carnival-panorama/2027-11-20/8-nights" target="_blank" rel="noopener">Carnival Panorama Nov 20, 2027 (Gangwaze)</a></li>
+      <li><a href="https://www.travelmarketreport.com/cruises/articles/disney-cruise-line-raises-gratuity" target="_blank" rel="noopener">Disney gratuities, $16 a night (Travel Market Report)</a></li>
+      <li><a href="https://www.hollandamerica.com/en/us/crew-incentive" target="_blank" rel="noopener">Holland America crew appreciation, $18 a day (Holland America)</a></li>
+      <li><a href="https://www.ncl.com/faq/what-is-ncl-onboard-service-charge" target="_blank" rel="noopener">Norwegian service charge, $20 a day (NCL)</a></li>
+      <li><a href="https://eatsleepcruise.com/cruise-gratuities-explained/" target="_blank" rel="noopener">Princess and Royal Caribbean gratuities (Eat Sleep Cruise)</a></li>
+      <li><a href="https://disneycruise.disney.go.com/faq/dining-food-beverages/drinks-included/" target="_blank" rel="noopener">Free soft drinks on Disney (Disney Cruise Line)</a></li>
+      <li><a href="https://www.cruisecheap.com/cruise-lines/holland-america-line-drink-packages.html" target="_blank" rel="noopener">Holland America soda package (CruiseCheap)</a></li>
+      <li><a href="https://cruiseradio.net/holland-america-daily-gratuity-how-much/" target="_blank" rel="noopener">Holland America 20% service charge on purchases (Cruise Radio)</a></li>
+      <li><a href="https://www.ncl.com/ca/en/cruise-deals/free-at-sea" target="_blank" rel="noopener">Norwegian Free at Sea (NCL)</a></li>
+      <li><a href="https://www.ncl.com/ca/en/about/terms-and-conditions/promotions" target="_blank" rel="noopener">Norwegian soda package and drink-package tips (NCL)</a></li>
+      <li><a href="https://www.ncl.com/in/en/cruise-deals/free-at-sea" target="_blank" rel="noopener">Norwegian $50 excursion credit per port (NCL)</a></li>
+      <li><a href="https://thepointsguy.com/guide/princess-cruises-drinks-packages" target="_blank" rel="noopener">Princess soda package (The Points Guy)</a></li>
+      <li><a href="https://www.royalcaribbeanblog.com/royal-caribbean-drink-package" target="_blank" rel="noopener">Royal Caribbean soda package (Royal Caribbean Blog)</a></li>
+      <li><a href="https://www.cruisecritic.com/news/cruisers-react-spikes-onboard-wi-fi-prices" target="_blank" rel="noopener">Disney Wi-Fi prices (Cruise Critic)</a></li>
+      <li><a href="https://www.hollandamerica.com/content/hal/us/en/onboard-packages/cruise-ship-wifi" target="_blank" rel="noopener">Holland America Wi-Fi (Holland America)</a></li>
+      <li><a href="https://www.cruisemapper.com/news/16653-princess-cruises-details-dining-beverage-benefits-plus-premier-packages-sun-princess" target="_blank" rel="noopener">Princess MedallionNet Wi-Fi prices (CruiseMapper)</a></li>
+      <li><a href="https://cruisefever.net/wi-fi-on-a-cruise-ship-cost-of-internet-for-each-cruise-line/" target="_blank" rel="noopener">Royal Caribbean Wi-Fi prices (Cruise Fever)</a></li>
+      <li><a href="https://disneycruise.disney.go.com/port-adventures/mexico/list/cabo-san-lucas-mexico,splashtacular-pa/" target="_blank" rel="noopener">Cabo excursion prices (Disney Cruise Line)</a></li>
+      <li><a href="https://www.kayak.com/flight-routes/Atlanta-ATL/San-Diego-SAN" target="_blank" rel="noopener">Atlanta to San Diego flight prices (KAYAK)</a></li>
+      <li><a href="https://www.sandiego.org/article/cruise-into-san-diego-resources" target="_blank" rel="noopener">San Diego airport to cruise terminal (San Diego Tourism)</a></li>
+      <li><a href="https://www.costcotravel.com/cruises/offers/NCLENCMEX20261101" target="_blank" rel="noopener">Norwegian Encore race track (Costco Travel)</a></li>
+    </ol>
+  </section>
+</div>
+
+<script>
+{
+const FLIGHT = 550, EXC = 100;
+const SHIPS = [
+  {id:'discovery', name:'Discovery Princess', line:'Princess', port:'Los Angeles', color:'#1E5AA8',
+   dates:'Sat Nov 20 – Sat Nov 27', nights:7, built:'Built 2022, the newest ship on this list',
+   fares:{inside:829, ocean:1029, balcony:1024},
+   fareNote:'Price from CruiseSheet, with taxes and port fees. Right now a balcony is a few dollars cheaper than an ocean view.',
+   tip:18, tipNote:'Princess standard rate.',
+   fly:'Fly into LAX Fri Nov 19, home Sat Nov 27', hotel:200, hotelNote:'San Pedro or near LAX, one room.',
+   rides:130, ridesNote:'LAX to the hotel, hotel to the port, then the port back to LAX. The port is about 30 minutes from LAX.',
+   soda:17.69, sodaNote:'Classic Soda Package, $14.99 a day plus the 18% service charge.',
+   wifi:24.99, wifiNote:'MedallionNet Classic for the whole trip, one device.',
+   ports:3, credit:0, excNote:'One tour each in Cabo, Mazatlán and Puerto Vallarta.',
+   thanks:'At sea', portsList:'Cabo (Mon), Mazatlán (Tue), Puerto Vallarta (Wed)',
+   kids:'Camp Discovery kids and teen clubs, the SeaWalk glass walkway over the ocean, and movies under the stars. Not as many thrills as Norwegian or Royal.',
+   warn:''},
+  {id:'encore', name:'Norwegian Encore', line:'Norwegian', port:'Los Angeles', color:'#534AB7',
+   dates:'Sun Nov 21 – Sun Nov 28', nights:7, built:'Built 2019',
+   fares:{inside:759, ocean:969, balcony:1019},
+   fareNote:'Price from iCruise, with taxes and fees.',
+   fareWarn:'Other sites list inside cabins at $989 to $1,010. Ask whether the cheaper price still includes the Free at Sea perks.',
+   tip:20, tipNote:'Norwegian standard service charge.',
+   fly:'Fly into LAX Sat Nov 20, home Sun Nov 28', hotel:200, hotelNote:'San Pedro or near LAX, one room.',
+   rides:130, ridesNote:'LAX to the hotel, hotel to the port, then the port back to LAX.',
+   soda:12.50, sodaNote:'Soda package, per person per day. Adults who want the Free at Sea open bar pay a required $28.50 a day in tips for it.',
+   wifi:0, wifiNote:'Free at Sea comes with a Wi-Fi package. Faster streaming Wi-Fi costs extra.',
+   ports:3, credit:150, excNote:'One tour each in Cabo, Mazatlán and Puerto Vallarta, minus Free at Sea’s $50 credit per port for the first person on the booking.',
+   thanks:'Puerto Vallarta', portsList:'Cabo (Tue), Mazatlán (Wed), Puerto Vallarta (Thu)',
+   kids:'Go-kart race track (the biggest at sea), laser tag, waterslides and the Splash Academy kids’ club. Probably the most fun for kids among the newer ships.',
+   warn:''},
+  {id:'wonder', name:'Disney Wonder', line:'Disney', port:'San Diego', color:'#B42318',
+   dates:'Tue Nov 23 – Sun Nov 28', nights:5, built:'Built 1999, the oldest ship here, but the most kid-focused',
+   fares:{inside:1700, ocean:2095, balcony:2620},
+   fareNote:'Very Merrytime Mexican Riviera cruise. Price from Cruise Timetables; AffordableTours shows the same $1,700 per person with taxes.',
+   tip:16, tipNote:'Disney’s recommended rate, charged for kids too.',
+   fly:'Fly into San Diego Mon Nov 22, home Sun Nov 28', hotel:220, hotelNote:'Downtown San Diego near the pier, one room.',
+   rides:60, ridesNote:'Airport to the hotel, hotel to the pier, then the pier back to the airport. The airport is under 10 minutes from the terminal.',
+   soda:0, sodaNote:'Free. Disney includes soft drinks at the drink stations and with meals.',
+   wifi:30, wifiNote:'Internet Package, one device. Buying for the whole cruise can save up to 20%.',
+   ports:2, credit:0, excNote:'One tour each in Cabo and Ensenada. Disney’s Cabo tours run about $74 to $134 for adults.',
+   thanks:'Cabo San Lucas', portsList:'Cabo (Thu), Ensenada (Sat)',
+   kids:'Kids’, tween and teen clubs, the AquaDunk waterslide, Disney characters and shows. On Thanksgiving there’s a turkey dinner, holiday decorations and football on TV.',
+   warn:'Most expensive per night. Only 5 nights and 2 ports.'},
+  {id:'navigator', name:'Navigator of the Seas', line:'Royal Caribbean', port:'Los Angeles', color:'#0F6E56',
+   dates:'Fri Nov 19 – Fri Nov 26', nights:7, built:'Built 2002, rebuilt with new slides and rides in 2019',
+   fares:{inside:1009, ocean:1101, balcony:1287},
+   fareNote:'Sale price from iCruise. AffordableTours shows inside from $1,058 with taxes.',
+   tip:18.50, tipNote:'Royal Caribbean standard rate.',
+   fly:'Fly into LAX Thu Nov 18, home Fri Nov 26', hotel:200, hotelNote:'San Pedro or near LAX, one room.',
+   rides:130, ridesNote:'LAX to the hotel, hotel to the port, then the port back to LAX.',
+   soda:15, sodaNote:'Classic Soda Package usually runs about $13 to $18 a day, with the tip included.',
+   wifi:28.99, wifiNote:'VOOM Surf & Stream, one device, about $28.99 a day.',
+   ports:3, credit:0, excNote:'One tour each in Cabo, Mazatlán and Puerto Vallarta.',
+   thanks:'At sea', portsList:'Cabo (Sun), Mazatlán (Mon), Puerto Vallarta (Tue)',
+   kids:'The Blaster and Riptide waterslides, the FlowRider surf machine, a rock-climbing wall and the Adventure Ocean kids’ club.',
+   warn:'Leaves the Friday before Thanksgiving, so it needs the most days off school and work.'},
+  {id:'koningsdam', name:'Koningsdam', line:'Holland America', port:'San Diego', color:'#854F0B',
+   dates:'Sat Nov 20 – Sat Nov 27', nights:7, built:'Built 2016',
+   fares:{inside:1009, ocean:1249, balcony:1429},
+   fareNote:'Price from Cruise Timetables. AffordableTours shows inside from $988 with taxes.',
+   fareWarn:'Cruise Timetables doesn’t say whether taxes are in its price. Confirm when you get a quote.',
+   tip:18, tipNote:'Holland America crew appreciation.',
+   fly:'Fly into San Diego Fri Nov 19, home Sat Nov 27', hotel:220, hotelNote:'Downtown San Diego near the pier, one room.',
+   rides:60, ridesNote:'Airport to the hotel, hotel to the pier, then the pier back to the airport.',
+   soda:9.60, sodaNote:'Coca-Cola package, $8 a day plus the 20% service charge.',
+   wifi:26, wifiNote:'Premium Wi-Fi for the whole trip, one device.',
+   ports:3, credit:0, excNote:'One tour each in Cabo, Mazatlán and Puerto Vallarta.',
+   thanks:'At sea', portsList:'Cabo (Mon), Mazatlán (Tue), Puerto Vallarta (Wed)',
+   kids:'Club HAL kids’ program and an outdoor movie screen. It’s a quieter ship with an older crowd, so it’s the least kid-focused one here.',
+   warn:''}
+];
+const CAB = {inside:'inside', ocean:'ocean view', balcony:'balcony'};
+const st = {n:2, cab:'inside'};
+try{ const s = JSON.parse(localStorage.getItem('tg27') || 'null'); if(s && [2,3,4].includes(s.n) && CAB[s.cab]) Object.assign(st, s); }catch(e){}
+
+const money = v => '$' + v.toLocaleString('en-US', {minimumFractionDigits: Number.isInteger(Math.round(v*100)/100) ? 0 : 2, maximumFractionDigits: 2});
+const r2 = v => Math.round(v*100)/100;
+
+function calc(s){
+  const n = st.n, rides = n > 2 ? s.rides * 1.5 : s.rides;
+  const fare = s.fares[st.cab] * n, tips = r2(s.tip * s.nights * n);
+  const flights = FLIGHT * n, hotel = s.hotel;
+  const soda = r2(s.soda * s.nights * n), wifi = r2(s.wifi * s.nights), exc = EXC * s.ports * n - s.credit;
+  const cruise = r2(fare + tips), travel = flights + hotel + rides, extras = r2(soda + wifi + exc);
+  const must = r2(cruise + travel), all = r2(must + extras);
+  return {n, fare, tips, flights, hotel, rides, soda, wifi, exc, cruise, travel, extras, must, all, pp: r2(all / n)};
+}
+
+const ICON = {
+  ship:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l2 4h14l2-4-9-3z"/><path d="M6 15V9h12v6M9 9V5h6v4"/><path d="M2 21c2 1 4 1 6 0 2 1 4 1 6 0 2 1 4 1 6 0"/></svg>',
+  tag:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',
+  plane:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-3-3-7 3-5-5-2 1 3 6-4 2-2-1z"/><path d="M3 21h18"/></svg>',
+  star:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>'
+};
+
+function item(num, s, name, qty, note, amt, warn){
+  const free = amt === 0;
+  return `<li class="item"><span class="num" style="--pc:${s.color}">${String(num).padStart(2,'0')}</span><div><span class="iname">${name}</span>${qty ? `<span class="qty">${qty}</span>` : ''}<p class="inote">${note}</p>${warn ? `<p class="iwarn">${warn}</p>` : ''}</div><span class="pill${free ? ' free' : ''}">${free ? 'Included' : money(amt)}</span></li>`;
+}
+function cat(color, icon, title, count, body, footLabel, footVal){
+  return `<section class="cat" style="--cc:${color}"><header class="chead"><span class="cicon">${icon}</span><h3>${title}</h3><span class="ccount">${count}</span></header><ol class="items">${body}</ol><footer class="cfoot"><span>${footLabel}</span><span class="cfoot-n">${money(footVal)}</span></footer></section>`;
+}
+
+function renderShip(s){
+  const c = calc(s), n = c.n, ppl = n + ' people';
+  const cruise = item(1, s, `${s.nights}-night cruise fare, ${CAB[st.cab]} cabin`, `× ${ppl} · ${money(s.fares[st.cab])} each`, s.fareNote, c.fare, s.fareWarn)
+    + item(2, s, 'Crew tips', `${money(s.tip)} a night × ${s.nights} nights × ${ppl}`, s.tipNote, c.tips);
+  const travel = item(3, s, 'Flights from Atlanta (est.)', `× ${ppl} · about ${money(FLIGHT)} round trip each`, s.fly + '.', c.flights)
+    + item(4, s, 'Hotel the night before (est.)', '1 room · 1 night', s.hotelNote, c.hotel)
+    + item(5, s, 'Rides to and from the port (est.)', n > 2 ? 'Bigger car for 3–4 people' : 'Regular rideshare', s.ridesNote, c.rides);
+  const extras = item(6, s, 'Soda for everyone', s.soda ? `${money(s.soda)} a day × ${s.nights} days × ${ppl}` : '', s.sodaNote, c.soda)
+    + item(7, s, 'Wi-Fi, one device', s.wifi ? `${money(s.wifi)} a day × ${s.nights} days` : '', s.wifiNote, c.wifi)
+    + item(8, s, 'Shore excursions (est.)', `About ${money(EXC)} a person × ${s.ports} ports × ${ppl}` + (s.credit ? ` − ${money(s.credit)} credit` : ''), s.excNote, c.exc);
+  return `<div class="phase" id="${s.id}" style="--pc:${s.color}">
+    <div class="pbanner"><span class="picon">${ICON.ship}</span><div class="ptext"><h2>${s.name}</h2><p>${s.line} · leaves ${s.port} · ${s.dates} · ${s.nights} nights. ${s.built}.</p></div><span class="pamt">${money(c.all)}<small>all-in</small></span></div>
+    <div class="glance"><div class="gl"><b>Thanksgiving Day</b><span>${s.thanks}</span></div><div class="gl"><b>Ports</b><span>${s.portsList}</span></div><div class="gl"><b>Getting there</b><span>${s.fly}</span></div></div>
+    <div class="cats">
+      ${cat('#0284C7', ICON.tag, 'The cruise itself', '2 items', cruise, 'Cruise subtotal', c.cruise)}
+      ${cat('#D85A30', ICON.plane, 'Getting there', '3 items', travel, 'Travel subtotal', c.travel)}
+      ${cat('#DB2777', ICON.star, 'Fun extras (optional)', '3 items', extras, 'Extras subtotal', c.extras)}
+    </div>
+    <div class="ptotal"><span>Must-pay total · cruise + getting there</span><span>${money(c.must)}</span></div>
+    <div class="ptax"><span>All-in with the extras: <b>${money(c.all)}</b></span><span>That's about <b>${money(c.pp)}</b> per person</span></div>
+    <p class="kids"><b>Kid stuff:</b> ${s.kids}</p>
+    <div class="shipvote"><a class="btn" style="--pc:${s.color}" href="${voteUrl(s)}" target="_blank" rel="noopener">Vote for ${s.name} on GitHub</a><button type="button" class="ghost" data-textvote="${s.id}">Vote by text</button></div>
+    ${s.warn ? `<p class="iwarn" style="margin:0">${s.warn}</p>` : ''}
+  </div>`;
+}
+
+/* ---------- Voting ---------- */
+const REPO = 'ahargrove415-wq/thanksgiving-cruise-2027';
+const PREFIX = 'Cruise vote: ';
+const esc = v => String(v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function voteUrl(s){
+  const body = 'My pick for Thanksgiving 2027. Just tap Create (or "Submit new issue") to count it.\n\nChanged your mind later? Vote again and only your newest vote counts.';
+  return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(PREFIX + s.name)}&body=${encodeURIComponent(body)}`;
+}
+const vs = {gh:{}, voters:0, ok:false, msg:'Loading votes from GitHub…', loading:false};
+let local = {};
+try{ local = JSON.parse(localStorage.getItem('tg27-text') || '{}') || {}; }catch(e){ local = {}; }
+const saveLocal = () => { try{ localStorage.setItem('tg27-text', JSON.stringify(local)); }catch(e){} };
+
+function shipFromTitle(t){
+  const rest = String(t || '').trim().toLowerCase();
+  if(!rest.startsWith(PREFIX.trim().toLowerCase())) return null;
+  return SHIPS.find(s => rest.includes(s.name.toLowerCase())) || null;
+}
+function tallyIssues(issues){
+  const latest = {};
+  for(const i of issues){
+    if(i.pull_request || !i.user) continue;
+    const s = shipFromTitle(i.title); if(!s) continue;
+    const who = i.user.login, prev = latest[who];
+    if(!prev || new Date(i.created_at) > new Date(prev.at)) latest[who] = {ship:s.id, at:i.created_at};
+  }
+  const gh = {};
+  for(const [who, v] of Object.entries(latest)) (gh[v.ship] = gh[v.ship] || []).push(who);
+  return {gh, voters:Object.keys(latest).length};
+}
+async function loadVotes(){
+  if(vs.loading) return;
+  vs.loading = true; vs.msg = 'Loading votes from GitHub…'; renderVotes();
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 10000);
+  try{
+    let all = [];
+    for(let page = 1; page <= 5; page++){
+      const r = await fetch(`https://api.github.com/repos/${REPO}/issues?state=open&per_page=100&page=${page}`, {headers:{Accept:'application/vnd.github+json'}, signal:ctl.signal});
+      if(!r.ok) throw new Error(r.status === 403 || r.status === 429 ? 'limit' : 'http');
+      const arr = await r.json(); all = all.concat(arr);
+      if(arr.length < 100) break;
+    }
+    Object.assign(vs, tallyIssues(all), {ok:true});
+    const t = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+    vs.msg = vs.voters ? `${vs.voters} ${vs.voters === 1 ? 'person has' : 'people have'} voted on GitHub · checked at ${t}` : `No GitHub votes yet. Be the first! · checked at ${t}`;
+  }catch(e){
+    vs.ok = false;
+    vs.msg = e.message === 'limit' ? 'GitHub only lets a page check votes so often. Wait a few minutes and tap Refresh votes.' : 'Couldn’t reach GitHub to load the votes. Check your connection and tap Refresh votes.';
+  }finally{ clearTimeout(timer); vs.loading = false; renderVotes(); }
+}
+function renderVotes(){
+  const counts = SHIPS.map(s => ({s, gh:(vs.gh[s.id] || []).length, tx:Number(local[s.id]) || 0}));
+  const max = Math.max(1, ...counts.map(c => c.gh + c.tx));
+  const top = Math.max(...counts.map(c => c.gh + c.tx));
+  document.getElementById('v-status').textContent = vs.msg;
+  document.getElementById('vlist').innerHTML = counts.map(({s, gh, tx}) => {
+    const total = gh + tx, who = (vs.gh[s.id] || []).map(esc).join(', ');
+    const lead = top > 0 && total === top;
+    return `<li class="vrow${lead ? ' lead' : ''}" style="--pc:${s.color}">
+      <span class="vname">${s.name}<small>${s.port === 'San Diego' ? 'San Diego' : 'LA'} · ${s.dates.split(' – ')[0]}${lead ? ' · in the lead' : ''}</small></span>
+      <span class="vbtns"><span class="vcount">${total}</span><a class="btn" href="${voteUrl(s)}" target="_blank" rel="noopener" aria-label="Vote for ${s.name} on GitHub">Vote</a></span>
+      <span class="vbar" aria-hidden="true"><i style="width:${gh / max * 100}%"></i><i style="width:${tx / max * 100}%"></i></span>
+      ${who || tx ? `<p class="vwho">${who ? 'GitHub: ' + who : ''}${who && tx ? ' · ' : ''}${tx ? tx + ' by text (added on this device)' : ''}</p>` : ''}
+    </li>`;
+  }).join('');
+  document.getElementById('tally-list').innerHTML = SHIPS.map(s => `<li><span>${s.name}</span><button type="button" data-tally="${s.id}" data-d="-1" aria-label="Remove a text vote for ${s.name}">−</button><b>${Number(local[s.id]) || 0}</b><button type="button" data-tally="${s.id}" data-d="1" aria-label="Add a text vote for ${s.name}">+</button></li>`).join('');
+}
+function textMsg(){
+  const name = document.getElementById('tv-name').value.trim();
+  const s = SHIPS.find(x => x.id === document.getElementById('tv-ship').value) || SHIPS[0];
+  return `${PREFIX}${s.name} (${s.dates}, from ${s.port})${name ? ' — ' + name : ''}`;
+}
+function renderText(){
+  const m = textMsg();
+  document.getElementById('tv-msg').textContent = m;
+  document.getElementById('tv-sms').href = 'sms:?&body=' + encodeURIComponent(m);
+}
+document.getElementById('tv-ship').innerHTML = SHIPS.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+document.getElementById('tv-name').addEventListener('input', renderText);
+document.getElementById('tv-ship').addEventListener('change', renderText);
+document.getElementById('tv-copy').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try{ await navigator.clipboard.writeText(textMsg()); b.textContent = 'Copied!'; }catch(err){ b.textContent = 'Copy didn’t work, select the text above'; }
+  setTimeout(() => { b.textContent = 'Copy message'; }, 2500);
+});
+document.getElementById('v-refresh').addEventListener('click', loadVotes);
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tally]');
+  if(t){ const id = t.dataset.tally; local[id] = Math.max(0, (Number(local[id]) || 0) + Number(t.dataset.d)); saveLocal(); renderVotes(); return; }
+  const tv = e.target.closest('[data-textvote]');
+  if(tv){ document.getElementById('tv-ship').value = tv.dataset.textvote; renderText(); document.getElementById('textvote').scrollIntoView({block:'center'}); document.getElementById('tv-name').focus({preventScroll:true}); }
+});
+
+function render(){
+  const rows = SHIPS.map(s => ({s, c: calc(s)}));
+  const cheapest = rows.reduce((a, b) => b.c.all < a.c.all ? b : a);
+  document.getElementById('gt-n').textContent = money(cheapest.c.all);
+  document.getElementById('gt-s').textContent = `Cheapest all-in: ${cheapest.s.name} · ${st.n} people, ${CAB[st.cab]}`;
+  document.getElementById('chips').innerHTML = rows.map(({s, c}) => `<a class="chip" href="#${s.id}" style="--pc:${s.color}"><span class="chip-dot"></span><span class="chip-l">${s.name} · ${s.port === 'San Diego' ? 'SD' : 'LA'}</span><span class="chip-v">${money(c.all)}</span></a>`).join('');
+  document.getElementById('ships').innerHTML = `<div style="display:flex;flex-direction:column;gap:28px">${SHIPS.map(renderShip).join('')}</div>`;
+  document.getElementById('cmp-sub').textContent = `For ${st.n} people in ${st.cab === 'inside' ? 'an' : 'a'} ${CAB[st.cab]} cabin, cheapest first. Must-pay is the cruise plus getting there. All-in adds soda, Wi-Fi and excursions.`;
+  document.getElementById('cmp').innerHTML = rows.slice().sort((a, b) => a.c.all - b.c.all).map(({s, c}) => `<tr style="--pc:${s.color}"><td><span class="dot"></span><b>${s.name}</b><br><span style="color:var(--muted);font-size:12px">${s.nights} nights · built ${s.built.match(/\d{4}/)[0]}</span></td><td>${s.port}, ${s.dates.split(' – ')[0]}</td><td>${s.thanks}</td><td class="n">${money(c.must)}</td><td class="n"><b>${money(c.all)}</b></td><td class="n">${money(c.pp)}</td></tr>`).join('');
+  for (const [id, key] of [['ppl', 'n'], ['cab', 'cab']]) for (const b of document.querySelectorAll(`#${id} button`)) b.setAttribute('aria-pressed', String(String(st[key]) === b.dataset.v));
+  try{ localStorage.setItem('tg27', JSON.stringify(st)); }catch(e){}
+}
+
+document.getElementById('ppl').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; st.n = Number(b.dataset.v); render(); });
+document.getElementById('cab').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; st.cab = b.dataset.v; render(); });
+render();
+renderText();
+renderVotes();
+loadVotes();
+}
+</script>
+</body>
+</html>
