@@ -21,3 +21,13 @@ Five 5–7 night cruises leaving San Diego or Los Angeles over Thanksgiving week
 - **Removing a vote:** close its issue. Closed issues aren't counted.
 
 Prices were checked Nov 29, 2026 and change daily. Flights, the hotel night, rides and excursions are estimates.
+
+## Photo credits
+
+All ship photos are from Wikimedia Commons, cropped and resized.
+
+- Discovery Princess: Blake Handley, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:2023_04_29b_Discovery_Princess_16_(52935882014).jpg))
+- Norwegian Encore: Gordon Leggett, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([source](https://commons.wikimedia.org/wiki/File:2026-05-02_02_NORWEGIAN_ENCORE_-_IMO_9751511_-_Ogden_Point,_BC_CAN.jpg))
+- Disney Wonder: CruisingNews, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ([source](https://commons.wikimedia.org/wiki/File:DisneyWonderGlacierBay.jpg))
+- Navigator of the Seas: Jack Adamenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([source](https://commons.wikimedia.org/wiki/File:Navigator_of_the_Seas_(ship,_2002)_in_Ensenada,_Mexico_(August_2024)_1.jpg))
+- Koningsdam: kees torn, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Koningsdam_(27606053523).jpg))

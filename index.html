@@ -121,7 +121,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .vrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 12px;border-radius:10px;
   border:1px solid color-mix(in srgb,var(--pc) 30%,var(--surface));background:color-mix(in srgb,var(--pc) 6%,var(--surface))}
 .vrow.lead{border-color:var(--pc);box-shadow:0 0 0 1px var(--pc) inset}
-.vname{font-weight:700;font-size:14px}
+.vname{font-weight:700;font-size:14px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.vthumb{width:64px;height:36px;object-fit:cover;border-radius:6px;flex-shrink:0}
+.vname small{margin-left:0!important}
+.shot{margin:0;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid color-mix(in srgb,var(--pc) 30%,var(--surface))}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:color-mix(in srgb,var(--pc) 15%,var(--surface))}
+.shot figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;padding:7px 12px;font-size:12px;color:var(--muted)}
+.shot figcaption a{color:inherit;text-underline-offset:2px}
 .vname small{font-weight:600;color:var(--muted);font-size:12px;margin-left:4px}
 .vbar{grid-column:1/-1;height:10px;border-radius:99px;background:color-mix(in srgb,var(--pc) 12%,var(--surface));overflow:hidden;display:flex}
 .vbar i{display:block;height:100%;background:var(--pc);transition:width .4s ease}
@@ -354,6 +360,27 @@ const SHIPS = [
    kids:'Club HAL kids’ program and an outdoor movie screen. It’s a quieter ship with an older crowd, so it’s the least kid-focused one here.',
    warn:''}
 ];
+const CC = {
+  'CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/', 'CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/',
+  'CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/', 'CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/'
+};
+const PHOTOS = {
+  discovery:{alt:'Discovery Princess docked at Ogden Point in Victoria, Canada', where:'At Ogden Point, Victoria, 2023', by:'Blake Handley', lic:'CC BY 2.0',
+    page:'https://commons.wikimedia.org/wiki/File:2023_04_29b_Discovery_Princess_16_(52935882014).jpg'},
+  encore:{alt:'Norwegian Encore at sea off Victoria, Canada, with its colorful hull art', where:'Off Ogden Point, Victoria, 2026', by:'Gordon Leggett', lic:'CC BY 4.0',
+    page:'https://commons.wikimedia.org/wiki/File:2026-05-02_02_NORWEGIAN_ENCORE_-_IMO_9751511_-_Ogden_Point,_BC_CAN.jpg'},
+  wonder:{alt:'Disney Wonder, with its navy hull and red funnels, sailing in Glacier Bay', where:'In Glacier Bay, Alaska, 2023', by:'CruisingNews', lic:'CC BY-SA 4.0',
+    page:'https://commons.wikimedia.org/wiki/File:DisneyWonderGlacierBay.jpg'},
+  navigator:{alt:'Navigator of the Seas docked in Ensenada, Mexico, with its waterslides on top', where:'Docked in Ensenada, Mexico, 2024', by:'Jack Adamenko', lic:'CC BY 4.0',
+    page:'https://commons.wikimedia.org/wiki/File:Navigator_of_the_Seas_(ship,_2002)_in_Ensenada,_Mexico_(August_2024)_1.jpg'},
+  koningsdam:{alt:'Koningsdam sailing past the Hook of Holland', where:'Near Hook of Holland, Netherlands, 2016', by:'kees torn', lic:'CC BY-SA 2.0',
+    page:'https://commons.wikimedia.org/wiki/File:Koningsdam_(27606053523).jpg'}
+};
+function photo(s){
+  const p = PHOTOS[s.id];
+  return `<figure class="shot" style="--pc:${s.color}"><img src="images/${s.id}.jpg" alt="${p.alt}" width="1200" height="675" loading="lazy" decoding="async">
+    <figcaption><span>${p.where}</span><span>Photo: <a href="${p.page}" target="_blank" rel="noopener">${p.by}</a>, <a href="${CC[p.lic]}" target="_blank" rel="noopener">${p.lic}</a>, cropped</span></figcaption></figure>`;
+}
 const CAB = {inside:'inside', ocean:'ocean view', balcony:'balcony'};
 const st = {n:2, cab:'inside'};
 try{ const s = JSON.parse(localStorage.getItem('tg27') || 'null'); if(s && [2,3,4].includes(s.n) && CAB[s.cab]) Object.assign(st, s); }catch(e){}
@@ -398,6 +425,7 @@ function renderShip(s){
     + item(8, s, 'Shore excursions (est.)', `About ${money(EXC)} a person × ${s.ports} ports × ${ppl}` + (s.credit ? ` − ${money(s.credit)} credit` : ''), s.excNote, c.exc);
   return `<div class="phase" id="${s.id}" style="--pc:${s.color}">
     <div class="pbanner"><span class="picon">${ICON.ship}</span><div class="ptext"><h2>${s.name}</h2><p>${s.line} · leaves ${s.port} · ${s.dates} · ${s.nights} nights. ${s.built}.</p></div><span class="pamt">${money(c.all)}<small>all-in</small></span></div>
+    ${photo(s)}
     <div class="glance"><div class="gl"><b>Thanksgiving Day</b><span>${s.thanks}</span></div><div class="gl"><b>Ports</b><span>${s.portsList}</span></div><div class="gl"><b>Getting there</b><span>${s.fly}</span></div></div>
     <div class="cats">
       ${cat('#0284C7', ICON.tag, 'The cruise itself', '2 items', cruise, 'Cruise subtotal', c.cruise)}
@@ -471,7 +499,7 @@ function renderVotes(){
     const total = gh + tx, who = (vs.gh[s.id] || []).map(esc).join(', ');
     const lead = top > 0 && total === top;
     return `<li class="vrow${lead ? ' lead' : ''}" style="--pc:${s.color}">
-      <span class="vname">${s.name}<small>${s.port === 'San Diego' ? 'San Diego' : 'LA'} · ${s.dates.split(' – ')[0]}${lead ? ' · in the lead' : ''}</small></span>
+      <span class="vname"><img class="vthumb" src="images/${s.id}.jpg" alt="" width="64" height="36" loading="lazy">${s.name}<small>${s.port === 'San Diego' ? 'San Diego' : 'LA'} · ${s.dates.split(' – ')[0]}${lead ? ' · in the lead' : ''}</small></span>
       <span class="vbtns"><span class="vcount">${total}</span><a class="btn" href="${voteUrl(s)}" target="_blank" rel="noopener" aria-label="Vote for ${s.name} on GitHub">Vote</a></span>
       <span class="vbar" aria-hidden="true"><i style="width:${gh / max * 100}%"></i><i style="width:${tx / max * 100}%"></i></span>
       ${who || tx ? `<p class="vwho">${who ? 'GitHub: ' + who : ''}${who && tx ? ' · ' : ''}${tx ? tx + ' by text (added on this device)' : ''}</p>` : ''}
