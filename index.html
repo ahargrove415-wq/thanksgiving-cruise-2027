@@ -125,7 +125,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .vthumb{width:64px;height:36px;object-fit:cover;border-radius:6px;flex-shrink:0}
 .vname small{margin-left:0!important}
 .shot{margin:0;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid color-mix(in srgb,var(--pc) 30%,var(--surface))}
-.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:color-mix(in srgb,var(--pc) 15%,var(--surface))}
+.shot img{display:block;width:100%;height:auto;object-fit:cover;background:color-mix(in srgb,var(--pc) 15%,var(--surface))}
+.noimg .ph{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;color:#fff;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 70%,#000),var(--pc))}
+.noimg .ph svg{width:44px;height:44px;opacity:.85}
+.noimg .ph b{font-family:var(--display);font-size:17px}
+.noimg .ph span{font-size:13px;max-width:36ch;opacity:.95}
+.noimg .ph a{color:#fff;text-underline-offset:2px}
+.vph{display:grid;place-items:center;background:var(--pc);color:#fff}
+.vph svg{width:18px;height:18px}
+.ptext .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;opacity:1}
+.ptext .tags span{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.2)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;font-size:13.5px;font-weight:600}
+.links a{color:color-mix(in srgb,var(--pc) 70%,var(--fg));text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.count{font-size:12.5px;color:var(--muted);font-weight:600}
 .shot figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;padding:7px 12px;font-size:12px;color:var(--muted)}
 .shot figcaption a{color:inherit;text-underline-offset:2px}
 .vname small{font-weight:600;color:var(--muted);font-size:12px;margin-left:4px}
@@ -159,8 +172,8 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 @media (max-width:760px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.glance{grid-template-columns:1fr}}
 @media (max-width:560px){
-  .chips{grid-template-columns:1fr}.chip{flex-direction:row;align-items:center;gap:10px}.chip-v{margin-left:auto}
-  .gt{text-align:left}.pbanner{flex-wrap:wrap}.pamt{width:100%;text-align:right;margin-top:-4px}
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr))}.chip-v{font-size:16px}
+  .gt{text-align:left;margin-left:0}.pbanner{flex-wrap:wrap}.pamt{width:100%;text-align:right;margin-top:-4px}
 }
 @media (max-width:600px){
   table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
@@ -177,7 +190,7 @@ html{scroll-behavior:smooth}
     <div class="top-row">
       <div>
         <h1>Thanksgiving 2027 Cruise List</h1>
-        <p class="lede">Every 5 to 7 night cruise I could find leaving San Diego or LA over Thanksgiving week (Thanksgiving is Thu, Nov 25, 2027), with the whole cost broken down: fare, tips, flights from Atlanta, and the fun stuff.</p>
+        <p class="lede">Every 5 to 7 night cruise I could find over Thanksgiving week (Thanksgiving is Thu, Nov 25, 2027). Florida ones you drive to, California ones you fly to. Each has the whole cost broken down: fare, tips, getting there, and the fun stuff.</p>
       </div>
       <div class="gt"><div class="gt-n" id="gt-n">—</div><div class="gt-s" id="gt-s">Cheapest all-in</div></div>
     </div>
@@ -187,7 +200,12 @@ html{scroll-behavior:smooth}
         <div class="seg" role="group" aria-labelledby="ppl-l" id="ppl"><button data-v="2" aria-pressed="true">2</button><button data-v="3" aria-pressed="false">3</button><button data-v="4" aria-pressed="false">4</button></div></div>
       <div class="ctl"><span class="ctl-l" id="cab-l">Cabin type</span>
         <div class="seg" role="group" aria-labelledby="cab-l" id="cab"><button data-v="inside" aria-pressed="true">Inside</button><button data-v="ocean" aria-pressed="false">Ocean view</button><button data-v="balcony" aria-pressed="false">Balcony</button></div></div>
+      <div class="ctl"><span class="ctl-l" id="reg-l">Leaving from</span>
+        <div class="seg" role="group" aria-labelledby="reg-l" id="reg"><button data-v="all" aria-pressed="true">All</button><button data-v="fl" aria-pressed="false">Florida (drive)</button><button data-v="ca" aria-pressed="false">California (fly)</button></div></div>
+      <div class="ctl"><span class="ctl-l" id="age-l">Ship age</span>
+        <div class="seg" role="group" aria-labelledby="age-l" id="age"><button data-v="any" aria-pressed="true">Any age</button><button data-v="new" aria-pressed="false">5 years old or newer</button></div></div>
     </div>
+    <p class="count" id="count" aria-live="polite"></p>
     <div class="key"><span>Everyone shares one cabin.</span><span><b class="k-warn">Orange notes</b> are heads-ups.</span><span><b>Est.</b> means my guess, not a quoted price.</span><span>Prices checked Nov 29, 2026.</span></div>
   </header>
 
@@ -225,19 +243,22 @@ html{scroll-behavior:smooth}
   <section class="panel">
     <h2>Also leaving that week (didn't make the cut)</h2>
     <ul class="also">
-      <li><b>Carnival Legend · 6 nights · Sun Nov 21 – Sat Nov 27 · Long Beach</b>Cabo and Ensenada, from $759 per person for an inside cabin with taxes. It's the cheapest one, but the ship is from 2002 and not one of the newer ones.</li>
       <li><b>Carnival Panorama · 8 nights · Sat Nov 20 – Sun Nov 28 · Long Beach</b>Newer ship (2019) with four Mexican ports, but it's one night over your 7-night limit.</li>
-      <li><b>Crown Princess · 5 nights · Tue Nov 23 – Sun Nov 28 · Los Angeles</b>A West Coast getaway to Santa Barbara, San Diego and Ensenada. It's an older ship, and I couldn't find a price for it yet.</li>
+      <li><b>Harmony of the Seas · 7 nights · Sat Nov 20 – Sat Nov 27 · Port Canaveral</b>Tons for kids (slides, the FlowRider, a zip line), but it's from 2016 and I couldn't pin down a solid price for this week. Sites I checked disagreed by over $1,000.</li>
+      <li><b>Disney Destiny · Port Canaveral</b>Disney's newest ship starts sailing from Port Canaveral in November 2027 on 3 to 7 night trips. I didn't find a Thanksgiving-week sailing with a price yet, so check Disney's site closer to booking.</li>
     </ul>
   </section>
 
   <section class="panel">
     <h2>Things to know</h2>
     <ul class="tips">
+      <li><b>Driving to Florida is the big money saver.</b> Gas, parking and one hotel night cost the same whether it's 2 people or 4, while flights to California go up with every person.</li>
+      <li><b>Drive times from Atlanta:</b> Port Canaveral is about 6½ hours. Fort Lauderdale and Miami are about 9½ to 10. Gas is figured at 25 mpg and $3.10 a gallon.</li>
       <li><b>People 3 and 4 are priced like people 1 and 2.</b> Kids sharing your cabin usually cost less, so the 3- and 4-person totals are a worst case. Get a real quote for your group.</li>
-      <li><b>Flights are the biggest guess.</b> Atlanta to San Diego normally runs about $340 to $617 round trip, and Thanksgiving week sits at the high end, so I used $550 each. Disney and Norwegian both come back on the Sunday after Thanksgiving, which is one of the busiest flying days of the year.</li>
-      <li><b>Fly in the day before.</b> Every total includes one hotel night, because a delayed flight on sailing day can mean missing the ship.</li>
-      <li><b>Bring passports if you can.</b> These are round-trip cruises from the U.S., so a birth certificate and photo ID usually work, but a passport makes it much easier to fly home from Mexico if something goes wrong.</li>
+      <li><b>Flights are the biggest guess for California.</b> Atlanta to LA or San Diego normally runs about $340 to $617 round trip, and Thanksgiving week sits at the high end, so I used $550 each. The Sunday after Thanksgiving is one of the busiest flying days of the year.</li>
+      <li><b>Get there the day before.</b> Every total includes one hotel night, because traffic or a delayed flight on sailing day can mean missing the ship.</li>
+      <li><b>Brand-new ships</b> (Carnival Festivale, Norwegian Aura, MSC World Atlantic, Hero of the Seas) are exciting, but their first sailings sometimes slip. Watch for schedule-change emails.</li>
+      <li><b>Bring passports if you can.</b> These are round-trip cruises from the U.S., so a birth certificate and photo ID usually work, but a passport makes it much easier to fly home from another country if something goes wrong.</li>
       <li><b>Tips get added to your onboard bill daily.</b> You can prepay them before the trip so there's no surprise at the end.</li>
       <li><b>Not included:</b> specialty restaurants, alcohol, photos, souvenirs, travel insurance, and parking or rides at home in Atlanta.</li>
     </ul>
@@ -247,6 +268,31 @@ html{scroll-behavior:smooth}
     <h2>Sources</h2>
     <p class="fine">Fares are per person with taxes and fees, for two people sharing a cabin, unless a note says otherwise. Fares change daily.</p>
     <ol class="sources">
+      <li><a href="https://cruisesheet.com/princess-star-5-night-port-canaveral-roundtrip-november-23-2027" target="_blank" rel="noopener">Star Princess Nov 23, 2027 prices and itinerary (CruiseSheet)</a></li>
+      <li><a href="https://cruisesheet.com/princess-sun-6-night-ft-lauderdale-roundtrip-november-21-2027" target="_blank" rel="noopener">Sun Princess Nov 21, 2027 prices and itinerary (CruiseSheet)</a></li>
+      <li><a href="https://www.cruisecheap.com/itineraries/6-night-eastern-caribbean-with-celebration-key-holiday-cruise_sun-princess_11-21-2027.html" target="_blank" rel="noopener">Sun Princess Nov 21, 2027 day by day (CruiseCheap)</a></li>
+      <li><a href="https://cruisesheet.com/msc-world-atlantic-7-night-port-canaveral-roundtrip-november-20-2027" target="_blank" rel="noopener">MSC World Atlantic Nov 20, 2027 prices and itinerary (CruiseSheet)</a></li>
+      <li><a href="https://cruisesheet.com/msc-world-america-7-night-miami-roundtrip-november-20-2027" target="_blank" rel="noopener">MSC World America Nov 20, 2027 prices and itinerary (CruiseSheet)</a></li>
+      <li><a href="https://cruisesheet.com/carnival-festivale-6-night-port-canaveral-roundtrip-november-21-2027" target="_blank" rel="noopener">Carnival Festivale Nov 21, 2027 prices and itinerary (CruiseSheet)</a></li>
+      <li><a href="https://cruisesheet.com/norwegian-aqua-7-night-port-canaveral-roundtrip-november-21-2027" target="_blank" rel="noopener">Norwegian Aqua Nov 21, 2027 prices and itinerary (CruiseSheet)</a></li>
+      <li><a href="https://cruisesheet.com/norwegian-luna-7-night-miami-roundtrip-november-21-2027" target="_blank" rel="noopener">Norwegian Luna Nov 21, 2027 prices and itinerary (CruiseSheet)</a></li>
+      <li><a href="https://cruisesheet.com/norwegian-aura-7-night-miami-roundtrip-november-20-2027" target="_blank" rel="noopener">Norwegian Aura Nov 20, 2027 prices and itinerary (CruiseSheet)</a></li>
+      <li><a href="https://cruisesheet.com/royal-caribbean-legend-of-the-seas-6-night-ft-lauderdale-roundtrip-november-21-2027" target="_blank" rel="noopener">Legend of the Seas Nov 21, 2027 prices and itinerary (CruiseSheet)</a></li>
+      <li><a href="https://www.travelweekly-asia.com/Cruise/Royal-Caribbean-International/Legend-Of-The-Seas/Cruise-p61172259" target="_blank" rel="noopener">Legend of the Seas Nov 21, 2027, with CocoCay listed (Travel Weekly)</a></li>
+      <li><a href="https://www.cruisetimetables.com/cruisesonstaroftheseas-21nov2027.html" target="_blank" rel="noopener">Star of the Seas Nov 21, 2027 prices and itinerary (Cruise Timetables)</a></li>
+      <li><a href="https://cruisesheet.com/royal-caribbean-star-of-the-seas-7-night-port-canaveral-roundtrip-november-21-2027" target="_blank" rel="noopener">Star of the Seas Nov 21, 2027 price range with taxes (CruiseSheet)</a></li>
+      <li><a href="https://cruisesheet.com/royal-caribbean-hero-of-the-seas-7-night-miami-roundtrip-november-20-2027" target="_blank" rel="noopener">Hero of the Seas Nov 20, 2027 prices and itinerary (CruiseSheet)</a></li>
+      <li><a href="https://www.travelweekly-asia.com/Cruise/Royal-Caribbean-International/Hero-of-The-Seas/Cruise-p61172615,Ship-Stats" target="_blank" rel="noopener">Hero of the Seas arrives August 2027 (Travel Weekly)</a></li>
+      <li><a href="https://cruisesheet.com/disney-treasure-7-night-port-canaveral-roundtrip-november-20-2027" target="_blank" rel="noopener">Disney Treasure Nov 20, 2027 prices (CruiseSheet)</a></li>
+      <li><a href="https://www.affordabletours.com/cruises/s/196191271120" target="_blank" rel="noopener">Disney Treasure Nov 20, 2027, from $3,377 (AffordableTours)</a></li>
+      <li><a href="https://cruisesheet.com/princess-crown-5-night-los-angeles-roundtrip-november-23-2027" target="_blank" rel="noopener">Crown Princess Nov 23, 2027 prices and itinerary (CruiseSheet)</a></li>
+      <li><a href="https://www.icruise.com/itineraries/6-night-mexican-riviera-from-long-beach-(los-angeles)-cruise_carnival-legend_11-21-2027.html" target="_blank" rel="noopener">Carnival Legend Nov 21, 2027 itinerary (iCruise)</a></li>
+      <li><a href="https://www.icruise.com/itineraries/7-night-western-caribbean-cruise_harmony-of-the-seas_11-20-2027.html" target="_blank" rel="noopener">Harmony of the Seas Nov 20, 2027 (iCruise)</a></li>
+      <li><a href="https://cruiseindustrynews.com/cruise-news/2026/08/new-york-return-more-ports-mark-disneys-2027-28-season/" target="_blank" rel="noopener">Disney Destiny moves to Port Canaveral in Nov 2027 (Cruise Industry News)</a></li>
+      <li><a href="https://cruise.blog/2026/10/itll-soon-cost-you-more-to-buy-carnival-drink-package" target="_blank" rel="noopener">Carnival Bottomless Bubbles price (Cruise.Blog)</a></li>
+      <li><a href="https://www.travelerstoday.com/articles/61176/20261026/carnivals-fixed-drink-wifi-prices-end-december-1-what-cruisers-should-do-now.htm" target="_blank" rel="noopener">Carnival switches to changing prices Dec 1, 2026 (Travelers Today)</a></li>
+      <li><a href="https://www.cruisehive.com/carnival-drink-package-and-wifi-prices-will-change-by-sailing-from-december-1" target="_blank" rel="noopener">Carnival Wi-Fi prices (Cruise Hive)</a></li>
+      <li><a href="https://seatwifi.com/msc-cruise-wifi-cost" target="_blank" rel="noopener">MSC Wi-Fi prices (SeatWifi)</a></li>
       <li><a href="https://www.cruisetimetables.com/cruisesondisneywonder-nov2027.html" target="_blank" rel="noopener">Disney Wonder, Nov 2027 schedule and prices (Cruise Timetables)</a></li>
       <li><a href="https://www.cruisetimetables.com/fromsandiegocalifornia-23nov2027.html" target="_blank" rel="noopener">Disney Wonder Nov 23, 2027 cabin prices (Cruise Timetables)</a></li>
       <li><a href="https://www.affordabletours.com/cruises/s/196094271123" target="_blank" rel="noopener">Disney Wonder Nov 23, 2027, from $1,700 with taxes (AffordableTours)</a></li>
@@ -290,62 +336,176 @@ html{scroll-behavior:smooth}
 
 <script>
 {
-const FLIGHT = 550, EXC = 100;
+const FLIGHT = 550, EXC = 100, MPG = 25, GAS = 3.10;
+const PORTS = {
+  'Port Canaveral': {miles:900, hours:'about 6½ hours', park:20, hotel:150, hotelNote:'Cocoa Beach or right by the port, one room.'},
+  'Fort Lauderdale': {miles:1320, hours:'about 9½ hours', park:25, hotel:180, hotelNote:'Near Port Everglades, one room.'},
+  'Miami': {miles:1330, hours:'about 10 hours', park:35, hotel:200, hotelNote:'Downtown Miami near the port, one room.'}
+};
+const LINE = {
+  'Princess':{tip:18, tipNote:'Princess standard rate.', soda:17.69, sodaNote:'Classic Soda Package, $14.99 a day plus the 18% service charge.', wifi:24.99, wifiNote:'MedallionNet Classic for the whole trip, one device.'},
+  'Royal Caribbean':{tip:18.50, tipNote:'Royal Caribbean standard rate.', soda:15, sodaNote:'Classic Soda Package usually runs about $13 to $18 a day, with the tip included.', wifi:28.99, wifiNote:'VOOM Surf & Stream, one device, about $28.99 a day.'},
+  'Norwegian':{tip:20, tipNote:'Norwegian standard service charge.', soda:12.50, sodaNote:'Soda package, per person per day. Adults who want the Free at Sea open bar pay a required $28.50 a day in tips for it.', wifi:0, wifiNote:'Free at Sea comes with a Wi-Fi package. Faster streaming Wi-Fi costs extra.'},
+  'Disney':{tip:16, tipNote:'Disney’s recommended rate, charged for kids too.', soda:0, sodaNote:'Free. Disney includes soft drinks at the drink stations and with meals.', wifi:30, wifiNote:'Internet Package, one device. Buying for the whole cruise can save up to 20%.'},
+  'Carnival':{tip:17, tipNote:'Carnival’s standard daily rate.', soda:14.38, sodaNote:'Bottomless Bubbles, $11.99 a day for adults plus the 20% service charge. Kids pay less ($6.95 plus the charge). Carnival starts changing these prices by sailing on Dec 1, 2026.', wifi:23.80, wifiNote:'Value Wi-Fi plan, one device. The kids’ Social plan is $20.40 a day.'},
+  'MSC':{tip:17, tipNote:'MSC’s daily service charge.', soda:22, sodaNote:'About $22 a day each for MSC’s kids’ drink package (est.).', wifi:16, wifiNote:'Browse package, about $16 a day on a 7-night cruise, one device. MSC sells it for the whole trip.'}
+};
 const SHIPS = [
-  {id:'discovery', name:'Discovery Princess', line:'Princess', port:'Los Angeles', color:'#1E5AA8',
-   dates:'Sat Nov 20 – Sat Nov 27', nights:7, built:'Built 2022, the newest ship on this list',
+  /* ---------- Florida, drive down ---------- */
+  {id:'starprincess', name:'Star Princess', line:'Princess', port:'Port Canaveral', region:'fl', young:true, color:'#1D4ED8',
+   dates:'Tue Nov 23 – Sun Nov 28', nights:5, built:'New in 2025',
+   fares:{inside:649, ocean:749, balcony:849}, fareNote:'Price from CruiseSheet, with taxes and port fees.',
+   ports:1, credit:0, excNote:'One tour in Grand Turk. The Celebration Key beach day is free.',
+   thanks:'At sea', portsList:'Celebration Key (Wed), Grand Turk (Fri)',
+   kids:'Camp Discovery kids’ and teen clubs, a huge glass-roofed pool deck called the Dome, and movies under the stars. No big water slides.',
+   warn:'Only 5 nights and one real port stop, but it’s the cheapest new ship on the list.',
+   book:'https://www.princess.com/en-us/ships-and-experience/ships/xt-star-princess', src:'https://cruisesheet.com/princess-star-5-night-port-canaveral-roundtrip-november-23-2027', srcName:'CruiseSheet'},
+  {id:'sunprincess', name:'Sun Princess', line:'Princess', port:'Fort Lauderdale', region:'fl', young:true, color:'#0E7490',
+   dates:'Sun Nov 21 – Sat Nov 27', nights:6, built:'New in 2024',
+   fares:{inside:769, ocean:829, balcony:1089}, fareNote:'Price from CruiseSheet, with taxes and port fees. CruiseCheap shows the same $769 inside price.',
+   ports:2, credit:0, excNote:'One tour each in Amber Cove and Grand Turk. The Celebration Key beach day is free.',
+   thanks:'Grand Turk', portsList:'Celebration Key (Mon), Amber Cove (Wed), Grand Turk (Thu)',
+   kids:'Same as Star Princess: Camp Discovery kids’ and teen clubs, the Dome pool deck and movies under the stars. No big water slides.',
+   warn:'',
+   book:'https://www.princess.com/en-us/ships-and-experience/ships/su-sun-princess', src:'https://cruisesheet.com/princess-sun-6-night-ft-lauderdale-roundtrip-november-21-2027', srcName:'CruiseSheet'},
+  {id:'worldatlantic', name:'MSC World Atlantic', line:'MSC', port:'Port Canaveral', region:'fl', young:true, color:'#334155',
+   dates:'Sat Nov 20 – Sat Nov 27', nights:7, built:'Brand new in 2027',
+   fares:{inside:909, ocean:1080, balcony:1176}, fareNote:'Price from CruiseSheet, with taxes and port fees.',
+   fareWarn:'CruiseSheet last updated this price in June 2026, so it may have gone up.',
+   ports:3, credit:0, excNote:'One tour each in Grand Turk, Puerto Plata and Nassau. The Ocean Cay beach day is free.',
+   thanks:'At sea', portsList:'Ocean Cay (Sun), Grand Turk (Tue), Puerto Plata (Wed), Nassau (Fri)',
+   kids:'Sister ship to MSC World America, so expect the same kind of family area with a water park, slides and LEGO kids’ clubs.',
+   warn:'Brand-new ship. New ships sometimes start late, so keep an eye on the schedule.',
+   book:'https://www.msccruisesusa.com/', src:'https://cruisesheet.com/msc-world-atlantic-7-night-port-canaveral-roundtrip-november-20-2027', srcName:'CruiseSheet'},
+  {id:'worldamerica', name:'MSC World America', line:'MSC', port:'Miami', region:'fl', young:true, color:'#1E3A8A',
+   dates:'Sat Nov 20 – Sat Nov 27', nights:7, built:'New in 2025',
+   fares:{inside:972, ocean:1161, balcony:1267}, fareNote:'Price from CruiseSheet, with taxes and port fees.',
+   ports:3, credit:0, excNote:'One tour each in Roatan, Costa Maya and Cozumel. The Ocean Cay beach day is free.',
+   thanks:'At sea', portsList:'Roatan (Mon), Costa Maya (Tue), Cozumel (Wed), Ocean Cay (Fri)',
+   kids:'A water park, bumper cars, a ropes course, bowling and LEGO kids’ clubs, plus MSC’s own island, Ocean Cay.',
+   warn:'',
+   book:'https://www.msccruisesusa.com/cruise/ships/msc-world-america', src:'https://cruisesheet.com/msc-world-america-7-night-miami-roundtrip-november-20-2027', srcName:'CruiseSheet'},
+  {id:'festivale', name:'Carnival Festivale', line:'Carnival', port:'Port Canaveral', region:'fl', young:true, color:'#BE123C',
+   dates:'Sun Nov 21 – Sat Nov 27', nights:6, built:'Brand new in 2027',
+   fares:{inside:974, ocean:1164, balcony:1254}, fareNote:'Price from CruiseSheet, with taxes and port fees.',
+   ports:1, credit:0, excNote:'One tour in Amber Cove. The Half Moon Cay and Celebration Key beach days are free.',
+   thanks:'Half Moon Cay', portsList:'Amber Cove (Tue), Half Moon Cay (Thu), Celebration Key (Fri)',
+   kids:'Carnival’s newest ship, with a big water park (six slides are planned) and family areas. Two beach days on Carnival’s own islands.',
+   warn:'Brand-new ship. New ships sometimes start late, so keep an eye on the schedule.',
+   book:'https://www.carnival.com/cruise-ships/festivale', src:'https://cruisesheet.com/carnival-festivale-6-night-port-canaveral-roundtrip-november-21-2027', srcName:'CruiseSheet'},
+  {id:'aqua', name:'Norwegian Aqua', line:'Norwegian', port:'Port Canaveral', region:'fl', young:true, color:'#0D9488',
+   dates:'Sun Nov 21 – Sun Nov 28', nights:7, built:'New in 2025',
+   fares:{inside:1359, ocean:1629, balcony:2029}, fareNote:'Price from CruiseSheet, with taxes and port fees.',
+   ports:3, credit:150, excNote:'One tour each in Jamaica, Grand Cayman and Cozumel, minus Free at Sea’s $50 credit per port (if Free at Sea is still running when you book). The Great Stirrup Cay beach day is free.',
+   thanks:'Grand Cayman', portsList:'Great Stirrup Cay (Mon), Falmouth, Jamaica (Wed), Grand Cayman (Thu), Cozumel (Fri)',
+   kids:'The Aqua Slidecoaster (half roller coaster, half water slide), a glow-in-the-dark sports court and Splash Academy kids’ clubs.',
+   warn:'',
+   book:'https://www.ncl.com/cruise-ship/aqua', src:'https://cruisesheet.com/norwegian-aqua-7-night-port-canaveral-roundtrip-november-21-2027', srcName:'CruiseSheet'},
+  {id:'luna', name:'Norwegian Luna', line:'Norwegian', port:'Miami', region:'fl', young:true, color:'#6D28D9',
+   dates:'Sun Nov 21 – Sun Nov 28', nights:7, built:'New in 2026',
+   fares:{inside:1379, ocean:1639, balcony:2059}, fareNote:'Price from CruiseSheet, with taxes and port fees.',
+   ports:3, credit:150, excNote:'One tour each in Puerto Plata, St. Thomas and Tortola, minus Free at Sea’s $50 credit per port. The Great Stirrup Cay beach day is free.',
+   thanks:'Tortola', portsList:'Puerto Plata (Tue), St. Thomas (Wed), Tortola (Thu), Great Stirrup Cay (Sat)',
+   kids:'Aqua’s twin: the Aqua Slidecoaster, climbing and family games, plus kids’ clubs.',
+   warn:'',
+   book:'https://www.ncl.com/cruise-ship/luna', src:'https://cruisesheet.com/norwegian-luna-7-night-miami-roundtrip-november-21-2027', srcName:'CruiseSheet'},
+  {id:'aura', name:'Norwegian Aura', line:'Norwegian', port:'Miami', region:'fl', young:true, color:'#A21CAF',
+   dates:'Sat Nov 20 – Sat Nov 27', nights:7, built:'Brand new in 2027',
+   fares:{inside:1389, ocean:1669, balcony:2059}, fareNote:'Price from CruiseSheet, with taxes and port fees.',
+   ports:3, credit:150, excNote:'One tour each in Roatan, Costa Maya and Cozumel, minus Free at Sea’s $50 credit per port. Harvest Caye, Norwegian’s own island, is free to walk around.',
+   thanks:'Cozumel', portsList:'Roatan (Mon), Harvest Caye (Tue), Costa Maya (Wed), Cozumel (Thu)',
+   kids:'Norwegian’s newest, with a water slide, rock-climbing wall, escape room and kids’ clubs.',
+   warn:'Brand-new ship. New ships sometimes start late, so keep an eye on the schedule.',
+   book:'https://www.ncl.com/cruise-ship/aura', src:'https://cruisesheet.com/norwegian-aura-7-night-miami-roundtrip-november-20-2027', srcName:'CruiseSheet'},
+  {id:'legendseas', name:'Legend of the Seas', line:'Royal Caribbean', port:'Fort Lauderdale', region:'fl', young:true, color:'#0369A1',
+   dates:'Sun Nov 21 – Sat Nov 27', nights:6, built:'New in 2026',
+   fares:{inside:1688, ocean:1868, balcony:1948}, fareNote:'Price from CruiseSheet, with taxes and port fees. Travel Weekly shows inside from $1,398, so shop around.',
+   ports:3, credit:0, excNote:'One tour each in Roatan, Costa Maya and Cozumel.',
+   thanks:'Cozumel', portsList:'Roatan (Tue), Costa Maya (Wed), Cozumel (Thu)',
+   kids:'One of Royal’s giant Icon-class ships: a huge water park, a little-kid neighborhood called Surfside, the FlowRider surf machine and an ice rink.',
+   warn:'Some sites list a CocoCay stop on Monday instead of Roatan on Tuesday. Ask which one when you book.',
+   book:'https://www.royalcaribbean.com/cruise-ships/legend-of-the-seas', src:'https://cruisesheet.com/royal-caribbean-legend-of-the-seas-6-night-ft-lauderdale-roundtrip-november-21-2027', srcName:'CruiseSheet'},
+  {id:'starseas', name:'Star of the Seas', line:'Royal Caribbean', port:'Port Canaveral', region:'fl', young:true, color:'#047857',
+   dates:'Sun Nov 21 – Sun Nov 28', nights:7, built:'New in 2025',
+   fares:{inside:2028, ocean:2058, balcony:2380}, fareNote:'Price from Cruise Timetables. CruiseSheet says this sailing has run $2,020 to $2,140 with taxes.',
+   ports:3, credit:0, excNote:'One tour each in Costa Maya, Roatan and Cozumel. CocoCay’s beach is free, but its water park costs extra.',
+   thanks:'Roatan', portsList:'CocoCay (Mon), Costa Maya (Wed), Roatan (Thu), Cozumel (Fri)',
+   kids:'Icon-class like Legend: a giant water park, Surfside for little kids, Thrill Island, the FlowRider and an ice rink. Plus a day at CocoCay.',
+   warn:'',
+   book:'https://www.royalcaribbean.com/cruise-ships/star-of-the-seas', src:'https://www.cruisetimetables.com/cruisesonstaroftheseas-21nov2027.html', srcName:'Cruise Timetables'},
+  {id:'hero', name:'Hero of the Seas', line:'Royal Caribbean', port:'Miami', region:'fl', young:true, color:'#B45309',
+   dates:'Sat Nov 20 – Sat Nov 27', nights:7, built:'Brand new in 2027',
+   fares:{inside:2288, ocean:2538, balcony:2658}, fareNote:'Price from CruiseSheet, with taxes and port fees. iCruise shows inside at $2,287.',
+   ports:2, credit:0, excNote:'One tour each in St. Maarten and St. Thomas. CocoCay’s beach is free, but its water park costs extra.',
+   thanks:'At sea', portsList:'St. Maarten (Tue), St. Thomas (Wed), CocoCay (Fri)',
+   kids:'Royal’s newest Icon-class ship: water slides, the FlowRider, an ice rink, an escape room and a day at CocoCay.',
+   warn:'Brand-new ship (starts August 2027). New ships sometimes start late, so keep an eye on the schedule.',
+   book:'https://www.royalcaribbean.com/cruise-ships/hero-of-the-seas', src:'https://cruisesheet.com/royal-caribbean-hero-of-the-seas-7-night-miami-roundtrip-november-20-2027', srcName:'CruiseSheet'},
+  {id:'treasure', name:'Disney Treasure', line:'Disney', port:'Port Canaveral', region:'fl', young:true, color:'#831843',
+   dates:'Sat Nov 20 – Sat Nov 27', nights:7, built:'New in 2024',
+   fares:{inside:3378, ocean:3679, balcony:4267}, fareNote:'Very Merrytime cruise. Price from CruiseSheet, with taxes and port fees; AffordableTours shows the same $3,377 inside.',
+   ports:2, credit:0, excNote:'One tour each in Tortola and San Juan. Castaway Cay, Disney’s own island, is free.',
+   thanks:'At sea', portsList:'Tortola (Tue), San Juan (Wed), Castaway Cay (Fri)',
+   kids:'The AquaMouse water ride, Disney’s Oceaneer kids’ clubs, characters everywhere and Broadway-style shows. Holiday decorations and a Thanksgiving dinner onboard.',
+   warn:'The most expensive one here, by a lot.',
+   book:'https://disneycruise.disney.go.com/ships/treasure/', src:'https://cruisesheet.com/disney-treasure-7-night-port-canaveral-roundtrip-november-20-2027', srcName:'CruiseSheet'},
+
+  /* ---------- California, fly out ---------- */
+  {id:'carnivallegend', name:'Carnival Legend', line:'Carnival', port:'Long Beach', region:'ca', young:false, color:'#4D7C0F',
+   dates:'Sun Nov 21 – Sat Nov 27', nights:6, built:'Built 2002, the cheapest fare here',
+   fares:{inside:759, ocean:829, balcony:979}, fareNote:'Price from CruiseCheap, with taxes and fees. AffordableTours shows inside from $688.',
+   fly:'Fly into LAX Sat Nov 20, home Sat Nov 27', hotel:200, hotelNote:'Long Beach or near LAX, one room.',
+   rides:130, ridesNote:'LAX to the hotel, hotel to the Long Beach terminal, then back to LAX. Long Beach is about 30 minutes from LAX.',
+   ports:2, credit:0, excNote:'One tour each in Cabo and Ensenada.',
+   thanks:'At sea', portsList:'Cabo (Tue), Ensenada (Fri)',
+   kids:'A water slide, mini golf and the Camp Ocean kids’ club. Fun, but nothing like the new Florida ships.',
+   warn:'Oldest ship on the list (2002), so it doesn’t fit the “newer ship” rule.',
+   book:'https://www.carnival.com/cruise-ships/carnival-legend', src:'https://www.cruisecheap.com/itineraries/6-night-mexican-riviera-from-long-beach-(los-angeles)-cruise_carnival-legend_11-21-2027.html', srcName:'CruiseCheap'},
+  {id:'crown', name:'Crown Princess', line:'Princess', port:'Los Angeles', region:'ca', young:false, color:'#57534E',
+   dates:'Tue Nov 23 – Sun Nov 28', nights:5, built:'Built 2006',
+   fares:{inside:799, ocean:851, balcony:1199}, fareNote:'Price from CruiseSheet, with taxes and port fees. AffordableTours shows inside from $836.',
+   fly:'Fly into LAX Mon Nov 22, home Sun Nov 28', hotel:200, hotelNote:'San Pedro or near LAX, one room.',
+   rides:130, ridesNote:'LAX to the hotel, hotel to the port, then the port back to LAX.',
+   ports:3, credit:0, excNote:'One outing each in Santa Barbara, San Diego and Ensenada.',
+   thanks:'At sea', portsList:'Santa Barbara (Wed), San Diego (Fri), Ensenada (Sat)',
+   kids:'Camp Discovery kids’ club and movies under the stars. Not much else for kids.',
+   warn:'Older ship (2006) without much for kids. It’s here because it’s cheap.',
+   book:'https://www.princess.com/', src:'https://cruisesheet.com/princess-crown-5-night-los-angeles-roundtrip-november-23-2027', srcName:'CruiseSheet'},
+  {id:'discovery', name:'Discovery Princess', line:'Princess', port:'Los Angeles', region:'ca', young:false, color:'#1E5AA8',
+   dates:'Sat Nov 20 – Sat Nov 27', nights:7, built:'Built 2022, about 5 years 8 months old by then',
    fares:{inside:829, ocean:1029, balcony:1024},
    fareNote:'Price from CruiseSheet, with taxes and port fees. Right now a balcony is a few dollars cheaper than an ocean view.',
-   tip:18, tipNote:'Princess standard rate.',
    fly:'Fly into LAX Fri Nov 19, home Sat Nov 27', hotel:200, hotelNote:'San Pedro or near LAX, one room.',
    rides:130, ridesNote:'LAX to the hotel, hotel to the port, then the port back to LAX. The port is about 30 minutes from LAX.',
-   soda:17.69, sodaNote:'Classic Soda Package, $14.99 a day plus the 18% service charge.',
-   wifi:24.99, wifiNote:'MedallionNet Classic for the whole trip, one device.',
    ports:3, credit:0, excNote:'One tour each in Cabo, Mazatlán and Puerto Vallarta.',
    thanks:'At sea', portsList:'Cabo (Mon), Mazatlán (Tue), Puerto Vallarta (Wed)',
    kids:'Camp Discovery kids and teen clubs, the SeaWalk glass walkway over the ocean, and movies under the stars. Not as many thrills as Norwegian or Royal.',
-   warn:''},
-  {id:'encore', name:'Norwegian Encore', line:'Norwegian', port:'Los Angeles', color:'#534AB7',
+   warn:'Just misses the 5-year rule, but it’s the newest ship leaving California that week.',
+   book:'https://www.princess.com/en-us/ships-and-experience/ships/xp-discovery-princess', src:'https://cruisesheet.com/princess-discovery-7-night-los-angeles-roundtrip-november-20-2027/balcony', srcName:'CruiseSheet'},
+  {id:'encore', name:'Norwegian Encore', line:'Norwegian', port:'Los Angeles', region:'ca', young:false, color:'#534AB7',
    dates:'Sun Nov 21 – Sun Nov 28', nights:7, built:'Built 2019',
    fares:{inside:759, ocean:969, balcony:1019},
    fareNote:'Price from iCruise, with taxes and fees.',
    fareWarn:'Other sites list inside cabins at $989 to $1,010. Ask whether the cheaper price still includes the Free at Sea perks.',
-   tip:20, tipNote:'Norwegian standard service charge.',
    fly:'Fly into LAX Sat Nov 20, home Sun Nov 28', hotel:200, hotelNote:'San Pedro or near LAX, one room.',
    rides:130, ridesNote:'LAX to the hotel, hotel to the port, then the port back to LAX.',
-   soda:12.50, sodaNote:'Soda package, per person per day. Adults who want the Free at Sea open bar pay a required $28.50 a day in tips for it.',
-   wifi:0, wifiNote:'Free at Sea comes with a Wi-Fi package. Faster streaming Wi-Fi costs extra.',
    ports:3, credit:150, excNote:'One tour each in Cabo, Mazatlán and Puerto Vallarta, minus Free at Sea’s $50 credit per port for the first person on the booking.',
    thanks:'Puerto Vallarta', portsList:'Cabo (Tue), Mazatlán (Wed), Puerto Vallarta (Thu)',
-   kids:'Go-kart race track (the biggest at sea), laser tag, waterslides and the Splash Academy kids’ club. Probably the most fun for kids among the newer ships.',
-   warn:''},
-  {id:'wonder', name:'Disney Wonder', line:'Disney', port:'San Diego', color:'#B42318',
-   dates:'Tue Nov 23 – Sun Nov 28', nights:5, built:'Built 1999, the oldest ship here, but the most kid-focused',
-   fares:{inside:1700, ocean:2095, balcony:2620},
-   fareNote:'Very Merrytime Mexican Riviera cruise. Price from Cruise Timetables; AffordableTours shows the same $1,700 per person with taxes.',
-   tip:16, tipNote:'Disney’s recommended rate, charged for kids too.',
-   fly:'Fly into San Diego Mon Nov 22, home Sun Nov 28', hotel:220, hotelNote:'Downtown San Diego near the pier, one room.',
-   rides:60, ridesNote:'Airport to the hotel, hotel to the pier, then the pier back to the airport. The airport is under 10 minutes from the terminal.',
-   soda:0, sodaNote:'Free. Disney includes soft drinks at the drink stations and with meals.',
-   wifi:30, wifiNote:'Internet Package, one device. Buying for the whole cruise can save up to 20%.',
-   ports:2, credit:0, excNote:'One tour each in Cabo and Ensenada. Disney’s Cabo tours run about $74 to $134 for adults.',
-   thanks:'Cabo San Lucas', portsList:'Cabo (Thu), Ensenada (Sat)',
-   kids:'Kids’, tween and teen clubs, the AquaDunk waterslide, Disney characters and shows. On Thanksgiving there’s a turkey dinner, holiday decorations and football on TV.',
-   warn:'Most expensive per night. Only 5 nights and 2 ports.'},
-  {id:'navigator', name:'Navigator of the Seas', line:'Royal Caribbean', port:'Los Angeles', color:'#0F6E56',
+   kids:'Go-kart race track (the biggest at sea), laser tag, waterslides and the Splash Academy kids’ club. The most fun for kids of the California ships.',
+   warn:'',
+   book:'https://www.ncl.com/cruise-ship/encore', src:'https://www.icruise.com/itineraries/7-night-mexican-riviera-cruise_norwegian-encore_11-21-2027.html', srcName:'iCruise'},
+  {id:'navigator', name:'Navigator of the Seas', line:'Royal Caribbean', port:'Los Angeles', region:'ca', young:false, color:'#0F6E56',
    dates:'Fri Nov 19 – Fri Nov 26', nights:7, built:'Built 2002, rebuilt with new slides and rides in 2019',
    fares:{inside:1009, ocean:1101, balcony:1287},
    fareNote:'Sale price from iCruise. AffordableTours shows inside from $1,058 with taxes.',
-   tip:18.50, tipNote:'Royal Caribbean standard rate.',
    fly:'Fly into LAX Thu Nov 18, home Fri Nov 26', hotel:200, hotelNote:'San Pedro or near LAX, one room.',
    rides:130, ridesNote:'LAX to the hotel, hotel to the port, then the port back to LAX.',
-   soda:15, sodaNote:'Classic Soda Package usually runs about $13 to $18 a day, with the tip included.',
-   wifi:28.99, wifiNote:'VOOM Surf & Stream, one device, about $28.99 a day.',
    ports:3, credit:0, excNote:'One tour each in Cabo, Mazatlán and Puerto Vallarta.',
    thanks:'At sea', portsList:'Cabo (Sun), Mazatlán (Mon), Puerto Vallarta (Tue)',
    kids:'The Blaster and Riptide waterslides, the FlowRider surf machine, a rock-climbing wall and the Adventure Ocean kids’ club.',
-   warn:'Leaves the Friday before Thanksgiving, so it needs the most days off school and work.'},
-  {id:'koningsdam', name:'Koningsdam', line:'Holland America', port:'San Diego', color:'#854F0B',
+   warn:'Leaves the Friday before Thanksgiving, so it needs the most days off school and work.',
+   book:'https://www.royalcaribbean.com/cruise-ships/navigator-of-the-seas', src:'https://m.icruise.com/itineraries/7-night-mexican-riviera-cruise_navigator-of-the-seas_11-19-2027.html', srcName:'iCruise'},
+  {id:'koningsdam', name:'Koningsdam', line:'Holland America', port:'San Diego', region:'ca', young:false, color:'#854F0B',
    dates:'Sat Nov 20 – Sat Nov 27', nights:7, built:'Built 2016',
    fares:{inside:1009, ocean:1249, balcony:1429},
    fareNote:'Price from Cruise Timetables. AffordableTours shows inside from $988 with taxes.',
@@ -358,52 +518,86 @@ const SHIPS = [
    ports:3, credit:0, excNote:'One tour each in Cabo, Mazatlán and Puerto Vallarta.',
    thanks:'At sea', portsList:'Cabo (Mon), Mazatlán (Tue), Puerto Vallarta (Wed)',
    kids:'Club HAL kids’ program and an outdoor movie screen. It’s a quieter ship with an older crowd, so it’s the least kid-focused one here.',
-   warn:''}
+   warn:'',
+   book:'https://www.hollandamerica.com/', src:'https://www.affordabletours.com/cruises/s/183169271120', srcName:'AffordableTours'},
+  {id:'wonder', name:'Disney Wonder', line:'Disney', port:'San Diego', region:'ca', young:false, color:'#B42318',
+   dates:'Tue Nov 23 – Sun Nov 28', nights:5, built:'Built 1999, but very kid-focused',
+   fares:{inside:1700, ocean:2095, balcony:2620},
+   fareNote:'Very Merrytime Mexican Riviera cruise. Price from Cruise Timetables; AffordableTours shows the same $1,700 per person with taxes.',
+   fly:'Fly into San Diego Mon Nov 22, home Sun Nov 28', hotel:220, hotelNote:'Downtown San Diego near the pier, one room.',
+   rides:60, ridesNote:'Airport to the hotel, hotel to the pier, then the pier back to the airport. The airport is under 10 minutes from the terminal.',
+   ports:2, credit:0, excNote:'One tour each in Cabo and Ensenada. Disney’s Cabo tours run about $74 to $134 for adults.',
+   thanks:'Cabo San Lucas', portsList:'Cabo (Thu), Ensenada (Sat)',
+   kids:'Kids’, tween and teen clubs, the AquaDunk waterslide, Disney characters and shows. On Thanksgiving there’s a turkey dinner, holiday decorations and football on TV.',
+   warn:'Pricey for only 5 nights and 2 ports.',
+   book:'https://disneycruise.disney.go.com/ships/wonder/', src:'https://www.affordabletours.com/cruises/s/196094271123', srcName:'AffordableTours'}
 ];
+for(const s of SHIPS){ const L = LINE[s.line] || {}; for(const k of ['tip','tipNote','soda','sodaNote','wifi','wifiNote']) if(s[k] === undefined) s[k] = L[k]; s.drive = s.region === 'fl'; }
+
 const CC = {
   'CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/', 'CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/',
-  'CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/', 'CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/'
+  'CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/', 'CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/',
+  'CC0':'https://creativecommons.org/publicdomain/zero/1.0/'
 };
+const C = 'https://commons.wikimedia.org/wiki/File:';
 const PHOTOS = {
-  discovery:{alt:'Discovery Princess docked at Ogden Point in Victoria, Canada', where:'At Ogden Point, Victoria, 2023', by:'Blake Handley', lic:'CC BY 2.0',
-    page:'https://commons.wikimedia.org/wiki/File:2023_04_29b_Discovery_Princess_16_(52935882014).jpg'},
-  encore:{alt:'Norwegian Encore at sea off Victoria, Canada, with its colorful hull art', where:'Off Ogden Point, Victoria, 2026', by:'Gordon Leggett', lic:'CC BY 4.0',
-    page:'https://commons.wikimedia.org/wiki/File:2026-05-02_02_NORWEGIAN_ENCORE_-_IMO_9751511_-_Ogden_Point,_BC_CAN.jpg'},
-  wonder:{alt:'Disney Wonder, with its navy hull and red funnels, sailing in Glacier Bay', where:'In Glacier Bay, Alaska, 2023', by:'CruisingNews', lic:'CC BY-SA 4.0',
-    page:'https://commons.wikimedia.org/wiki/File:DisneyWonderGlacierBay.jpg'},
-  navigator:{alt:'Navigator of the Seas docked in Ensenada, Mexico, with its waterslides on top', where:'Docked in Ensenada, Mexico, 2024', by:'Jack Adamenko', lic:'CC BY 4.0',
-    page:'https://commons.wikimedia.org/wiki/File:Navigator_of_the_Seas_(ship,_2002)_in_Ensenada,_Mexico_(August_2024)_1.jpg'},
-  koningsdam:{alt:'Koningsdam sailing past the Hook of Holland', where:'Near Hook of Holland, Netherlands, 2016', by:'kees torn', lic:'CC BY-SA 2.0',
-    page:'https://commons.wikimedia.org/wiki/File:Koningsdam_(27606053523).jpg'}
+  starprincess:{alt:'Star Princess anchored in clear blue water, with its wave-patterned bow', where:'Off Princess Cays, Bahamas, 2025', by:'Shiphistory62', lic:'CC BY-SA 4.0', page:C+'Star_princess_cruise_ship.jpg'},
+  sunprincess:{alt:'Sun Princess docked at Piraeus, Greece', where:'Docked at Piraeus, Greece, 2024', by:'Adamdl06204917', lic:'CC0', page:C+'Sun_Princess_at_Piraeus_Harbour.jpg'},
+  worldamerica:{alt:'MSC World America on the water at Saint-Nazaire, France', where:'Delivery day at Saint-Nazaire, France, 2025', by:'JPD115', lic:'CC BY-SA 4.0', page:C+'MSC_World_America.jpg'},
+  aqua:{alt:'Norwegian Aqua docked in Southampton with its colorful hull art', where:'Southampton, England, 2025', by:'Geni', lic:'CC BY-SA 4.0', page:C+'Norwegian_Aqua_southampton.JPG', h:390},
+  legendseas:{alt:'Legend of the Seas at the shipyard, with its water park on top', where:'At the shipyard in Turku, Finland, 2026', by:'BlueChase1333', lic:'CC0', page:C+'Legend_of_the_Seas_(cropped).png'},
+  starseas:{alt:'Star of the Seas docked, showing its glass dome and colorful water slides', where:'Docked in Cádiz, Spain, 2025', by:'Zarateman', lic:'CC0', page:C+'Cádiz_-_Crucero_Star_of_the_Seas,_atracado_en_el_puerto_de_Cádiz_(25_julio_2025)_01.jpg'},
+  treasure:{alt:'Disney Treasure, with its navy hull and red funnels, at sea', where:'Off Grand Cayman, 2025', by:'Seppecool10', lic:'CC BY-SA 4.0', page:C+'Disney_Treasure_schip_(cropped).jpg'},
+  carnivallegend:{alt:'Carnival Legend at dusk with its red whale-tail funnel', where:'Near Hook of Holland, Netherlands, 2024', by:'kees torn', lic:'CC BY-SA 2.0', page:C+'CARNIVAL_LEGEND_-_53907318171_7-8-2024.jpg', h:630},
+  crown:{alt:'Crown Princess docked in Halifax, Canada', where:'Arriving in Halifax, Canada, 2025', by:'Jack Adamenko', lic:'CC BY 4.0', page:C+'Crown_Princess_(ship,_2006)_arrived_in_Halifax,_Nova_Scotia,_Canada_(August_2025).jpg'},
+  discovery:{alt:'Discovery Princess docked at Ogden Point in Victoria, Canada', where:'At Ogden Point, Victoria, 2023', by:'Blake Handley', lic:'CC BY 2.0', page:C+'2023_04_29b_Discovery_Princess_16_(52935882014).jpg'},
+  encore:{alt:'Norwegian Encore at sea off Victoria, Canada, with its colorful hull art', where:'Off Ogden Point, Victoria, 2026', by:'Gordon Leggett', lic:'CC BY 4.0', page:C+'2026-05-02_02_NORWEGIAN_ENCORE_-_IMO_9751511_-_Ogden_Point,_BC_CAN.jpg'},
+  wonder:{alt:'Disney Wonder, with its navy hull and red funnels, sailing in Glacier Bay', where:'In Glacier Bay, Alaska, 2023', by:'CruisingNews', lic:'CC BY-SA 4.0', page:C+'DisneyWonderGlacierBay.jpg'},
+  navigator:{alt:'Navigator of the Seas docked in Ensenada, Mexico, with its waterslides on top', where:'Docked in Ensenada, Mexico, 2024', by:'Jack Adamenko', lic:'CC BY 4.0', page:C+'Navigator_of_the_Seas_(ship,_2002)_in_Ensenada,_Mexico_(August_2024)_1.jpg'},
+  koningsdam:{alt:'Koningsdam sailing past the Hook of Holland', where:'Near Hook of Holland, Netherlands, 2016', by:'kees torn', lic:'CC BY-SA 2.0', page:C+'Koningsdam_(27606053523).jpg', h:554}
 };
-function photo(s){
-  const p = PHOTOS[s.id];
-  return `<figure class="shot" style="--pc:${s.color}"><img src="images/${s.id}.jpg" alt="${p.alt}" width="1200" height="675" loading="lazy" decoding="async">
-    <figcaption><span>${p.where}</span><span>Photo: <a href="${p.page}" target="_blank" rel="noopener">${p.by}</a>, <a href="${CC[p.lic]}" target="_blank" rel="noopener">${p.lic}</a>, cropped</span></figcaption></figure>`;
-}
-const CAB = {inside:'inside', ocean:'ocean view', balcony:'balcony'};
-const st = {n:2, cab:'inside'};
-try{ const s = JSON.parse(localStorage.getItem('tg27') || 'null'); if(s && [2,3,4].includes(s.n) && CAB[s.cab]) Object.assign(st, s); }catch(e){}
-
-const money = v => '$' + v.toLocaleString('en-US', {minimumFractionDigits: Number.isInteger(Math.round(v*100)/100) ? 0 : 2, maximumFractionDigits: 2});
-const r2 = v => Math.round(v*100)/100;
-
-function calc(s){
-  const n = st.n, rides = n > 2 ? s.rides * 1.5 : s.rides;
-  const fare = s.fares[st.cab] * n, tips = r2(s.tip * s.nights * n);
-  const flights = FLIGHT * n, hotel = s.hotel;
-  const soda = r2(s.soda * s.nights * n), wifi = r2(s.wifi * s.nights), exc = EXC * s.ports * n - s.credit;
-  const cruise = r2(fare + tips), travel = flights + hotel + rides, extras = r2(soda + wifi + exc);
-  const must = r2(cruise + travel), all = r2(must + extras);
-  return {n, fare, tips, flights, hotel, rides, soda, wifi, exc, cruise, travel, extras, must, all, pp: r2(all / n)};
-}
 
 const ICON = {
   ship:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l2 4h14l2-4-9-3z"/><path d="M6 15V9h12v6M9 9V5h6v4"/><path d="M2 21c2 1 4 1 6 0 2 1 4 1 6 0 2 1 4 1 6 0"/></svg>',
   tag:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',
   plane:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-3-3-7 3-5-5-2 1 3 6-4 2-2-1z"/><path d="M3 21h18"/></svg>',
+  car:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg>',
   star:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>'
 };
+
+function photo(s){
+  const p = PHOTOS[s.id];
+  if(!p) return `<figure class="shot noimg" style="--pc:${s.color}"><div class="ph">${ICON.ship}<b>No free photo yet</b><span>${s.name} is too new for a free-to-use photo. <a href="${s.book}" target="_blank" rel="noopener">See it on the ${s.line} site</a>.</span></div></figure>`;
+  const h = p.h || 675;
+  return `<figure class="shot" style="--pc:${s.color}"><img src="images/${s.id}.jpg" alt="${p.alt}" width="1200" height="${h}" style="aspect-ratio:1200/${h}" loading="lazy" decoding="async">
+    <figcaption><span>${p.where}</span><span>Photo: <a href="${p.page}" target="_blank" rel="noopener">${p.by}</a>, <a href="${CC[p.lic]}" target="_blank" rel="noopener">${p.lic}</a>, cropped</span></figcaption></figure>`;
+}
+const thumb = s => PHOTOS[s.id] ? `<img class="vthumb" src="images/${s.id}.jpg" alt="" width="64" height="36" loading="lazy">` : `<span class="vthumb vph" style="--pc:${s.color}" aria-hidden="true">${ICON.ship}</span>`;
+
+const CAB = {inside:'inside', ocean:'ocean view', balcony:'balcony'};
+const REG = {all:'All', fl:'Florida', ca:'California'};
+const st = {n:2, cab:'inside', reg:'all', age:'any'};
+try{ const s = JSON.parse(localStorage.getItem('tg27') || 'null');
+  if(s){ if([2,3,4].includes(s.n)) st.n = s.n; if(CAB[s.cab]) st.cab = s.cab; if(REG[s.reg]) st.reg = s.reg; if(['any','new'].includes(s.age)) st.age = s.age; } }catch(e){}
+const shown = () => SHIPS.filter(s => (st.reg === 'all' || s.region === st.reg) && (st.age === 'any' || s.young));
+
+const money = v => '$' + v.toLocaleString('en-US', {minimumFractionDigits: Number.isInteger(Math.round(v*100)/100) ? 0 : 2, maximumFractionDigits: 2});
+const r2 = v => Math.round(v*100)/100;
+const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function dayBefore(s){ const [d, m, n] = s.dates.split(' – ')[0].split(' '); return `${DAYS[(DAYS.indexOf(d) + 6) % 7]} ${m} ${Number(n) - 1}`; }
+const where = s => s.drive ? 'FL' : 'CA';
+
+function calc(s){
+  const n = st.n;
+  const fare = s.fares[st.cab] * n, tips = r2(s.tip * s.nights * n);
+  let flights = 0, rides = 0, gas = 0, parking = 0, hotel = s.hotel;
+  if(s.drive){ const P = PORTS[s.port]; gas = r2(P.miles / MPG * GAS); parking = P.park * (s.nights + 1); hotel = P.hotel; }
+  else { flights = FLIGHT * n; rides = n > 2 ? s.rides * 1.5 : s.rides; }
+  const soda = r2(s.soda * s.nights * n), wifi = r2(s.wifi * s.nights), exc = Math.max(0, EXC * s.ports * n - s.credit);
+  const cruise = r2(fare + tips), travel = r2(flights + rides + gas + parking + hotel), extras = r2(soda + wifi + exc);
+  const must = r2(cruise + travel), all = r2(must + extras);
+  return {n, fare, tips, flights, hotel, rides, gas, parking, soda, wifi, exc, cruise, travel, extras, must, all, pp: r2(all / n)};
+}
 
 function item(num, s, name, qty, note, amt, warn){
   const free = amt === 0;
@@ -412,31 +606,41 @@ function item(num, s, name, qty, note, amt, warn){
 function cat(color, icon, title, count, body, footLabel, footVal){
   return `<section class="cat" style="--cc:${color}"><header class="chead"><span class="cicon">${icon}</span><h3>${title}</h3><span class="ccount">${count}</span></header><ol class="items">${body}</ol><footer class="cfoot"><span>${footLabel}</span><span class="cfoot-n">${money(footVal)}</span></footer></section>`;
 }
+function getThere(s){ return s.drive ? `Drive down ${dayBefore(s)}, ${PORTS[s.port].hours} from Atlanta` : s.fly; }
 
 function renderShip(s){
   const c = calc(s), n = c.n, ppl = n + ' people';
   const cruise = item(1, s, `${s.nights}-night cruise fare, ${CAB[st.cab]} cabin`, `× ${ppl} · ${money(s.fares[st.cab])} each`, s.fareNote, c.fare, s.fareWarn)
     + item(2, s, 'Crew tips', `${money(s.tip)} a night × ${s.nights} nights × ${ppl}`, s.tipNote, c.tips);
-  const travel = item(3, s, 'Flights from Atlanta (est.)', `× ${ppl} · about ${money(FLIGHT)} round trip each`, s.fly + '.', c.flights)
-    + item(4, s, 'Hotel the night before (est.)', '1 room · 1 night', s.hotelNote, c.hotel)
-    + item(5, s, 'Rides to and from the port (est.)', n > 2 ? 'Bigger car for 3–4 people' : 'Regular rideshare', s.ridesNote, c.rides);
+  let travel;
+  if(s.drive){
+    const P = PORTS[s.port];
+    travel = item(3, s, 'Gas, driving from Atlanta (est.)', `About ${P.miles.toLocaleString('en-US')} miles round trip · ${MPG} mpg · ${money(GAS)} a gallon`, `${P.hours[0].toUpperCase() + P.hours.slice(1)} each way. One car fits everyone, so this doesn’t go up with more people.`, c.gas)
+      + item(4, s, 'Hotel the night before (est.)', '1 room · 1 night', P.hotelNote, c.hotel)
+      + item(5, s, `Parking at ${s.port} (about)`, `${money(P.park)} a day × ${s.nights + 1} days`, 'Charged for every day the car sits there, from sailing day to the day you get back.', c.parking);
+  } else {
+    travel = item(3, s, 'Flights from Atlanta (est.)', `× ${ppl} · about ${money(FLIGHT)} round trip each`, s.fly + '.', c.flights)
+      + item(4, s, 'Hotel the night before (est.)', '1 room · 1 night', s.hotelNote, c.hotel)
+      + item(5, s, 'Rides to and from the port (est.)', n > 2 ? 'Bigger car for 3–4 people' : 'Regular rideshare', s.ridesNote, c.rides);
+  }
   const extras = item(6, s, 'Soda for everyone', s.soda ? `${money(s.soda)} a day × ${s.nights} days × ${ppl}` : '', s.sodaNote, c.soda)
     + item(7, s, 'Wi-Fi, one device', s.wifi ? `${money(s.wifi)} a day × ${s.nights} days` : '', s.wifiNote, c.wifi)
-    + item(8, s, 'Shore excursions (est.)', `About ${money(EXC)} a person × ${s.ports} ports × ${ppl}` + (s.credit ? ` − ${money(s.credit)} credit` : ''), s.excNote, c.exc);
+    + item(8, s, 'Shore excursions (est.)', `About ${money(EXC)} a person × ${s.ports} ${s.ports === 1 ? 'port' : 'ports'} × ${ppl}` + (s.credit ? ` − ${money(s.credit)} credit` : ''), s.excNote, c.exc);
   return `<div class="phase" id="${s.id}" style="--pc:${s.color}">
-    <div class="pbanner"><span class="picon">${ICON.ship}</span><div class="ptext"><h2>${s.name}</h2><p>${s.line} · leaves ${s.port} · ${s.dates} · ${s.nights} nights. ${s.built}.</p></div><span class="pamt">${money(c.all)}<small>all-in</small></span></div>
+    <div class="pbanner"><span class="picon">${ICON.ship}</span><div class="ptext"><h2>${s.name}</h2><p>${s.line} · leaves ${s.port} · ${s.dates} · ${s.nights} nights. ${s.built}.</p><p class="tags"><span>${s.drive ? 'Florida · drive' : 'California · fly'}</span>${s.young ? '<span>5 years old or newer</span>' : ''}</p></div><span class="pamt">${money(c.all)}<small>all-in</small></span></div>
     ${photo(s)}
-    <div class="glance"><div class="gl"><b>Thanksgiving Day</b><span>${s.thanks}</span></div><div class="gl"><b>Ports</b><span>${s.portsList}</span></div><div class="gl"><b>Getting there</b><span>${s.fly}</span></div></div>
+    <div class="glance"><div class="gl"><b>Thanksgiving Day</b><span>${s.thanks}</span></div><div class="gl"><b>Stops</b><span>${s.portsList}</span></div><div class="gl"><b>Getting there</b><span>${getThere(s)}</span></div></div>
     <div class="cats">
       ${cat('#0284C7', ICON.tag, 'The cruise itself', '2 items', cruise, 'Cruise subtotal', c.cruise)}
-      ${cat('#D85A30', ICON.plane, 'Getting there', '3 items', travel, 'Travel subtotal', c.travel)}
+      ${cat('#D85A30', s.drive ? ICON.car : ICON.plane, 'Getting there', '3 items', travel, 'Travel subtotal', c.travel)}
       ${cat('#DB2777', ICON.star, 'Fun extras (optional)', '3 items', extras, 'Extras subtotal', c.extras)}
     </div>
     <div class="ptotal"><span>Must-pay total · cruise + getting there</span><span>${money(c.must)}</span></div>
     <div class="ptax"><span>All-in with the extras: <b>${money(c.all)}</b></span><span>That's about <b>${money(c.pp)}</b> per person</span></div>
     <p class="kids"><b>Kid stuff:</b> ${s.kids}</p>
-    <div class="shipvote"><a class="btn" style="--pc:${s.color}" href="${voteUrl(s)}" target="_blank" rel="noopener">Vote for ${s.name} on GitHub</a><button type="button" class="ghost" data-textvote="${s.id}">Vote by text</button></div>
     ${s.warn ? `<p class="iwarn" style="margin:0">${s.warn}</p>` : ''}
+    <p class="links"><a href="${s.src}" target="_blank" rel="noopener">Check today’s price (${s.srcName})</a><a href="${s.book}" target="_blank" rel="noopener">Book on the ${s.line} site</a></p>
+    <div class="shipvote"><a class="btn" style="--pc:${s.color}" href="${voteUrl(s)}" target="_blank" rel="noopener">Vote for ${s.name} on GitHub</a><button type="button" class="ghost" data-textvote="${s.id}">Vote by text</button></div>
   </div>`;
 }
 
@@ -456,7 +660,8 @@ const saveLocal = () => { try{ localStorage.setItem('tg27-text', JSON.stringify(
 function shipFromTitle(t){
   const rest = String(t || '').trim().toLowerCase();
   if(!rest.startsWith(PREFIX.trim().toLowerCase())) return null;
-  return SHIPS.find(s => rest.includes(s.name.toLowerCase())) || null;
+  const hits = SHIPS.filter(s => rest.includes(s.name.toLowerCase()));
+  return hits.sort((a, b) => b.name.length - a.name.length)[0] || null;
 }
 function tallyIssues(issues){
   const latest = {};
@@ -490,21 +695,24 @@ async function loadVotes(){
     vs.msg = e.message === 'limit' ? 'GitHub only lets a page check votes so often. Wait a few minutes and tap Refresh votes.' : 'Couldn’t reach GitHub to load the votes. Check your connection and tap Refresh votes.';
   }finally{ clearTimeout(timer); vs.loading = false; renderVotes(); }
 }
+const votesFor = s => ({s, gh:(vs.gh[s.id] || []).length, tx:Number(local[s.id]) || 0});
 function renderVotes(){
-  const counts = SHIPS.map(s => ({s, gh:(vs.gh[s.id] || []).length, tx:Number(local[s.id]) || 0}));
+  const all = SHIPS.map(votesFor), vis = new Set(shown().map(s => s.id));
+  const counts = all.filter(c => vis.has(c.s.id)).sort((a, b) => (b.gh + b.tx) - (a.gh + a.tx) || calc(a.s).all - calc(b.s).all);
+  const hidden = all.filter(c => !vis.has(c.s.id) && c.gh + c.tx > 0);
   const max = Math.max(1, ...counts.map(c => c.gh + c.tx));
-  const top = Math.max(...counts.map(c => c.gh + c.tx));
+  const top = Math.max(0, ...all.map(c => c.gh + c.tx));
   document.getElementById('v-status').textContent = vs.msg;
   document.getElementById('vlist').innerHTML = counts.map(({s, gh, tx}) => {
     const total = gh + tx, who = (vs.gh[s.id] || []).map(esc).join(', ');
     const lead = top > 0 && total === top;
     return `<li class="vrow${lead ? ' lead' : ''}" style="--pc:${s.color}">
-      <span class="vname"><img class="vthumb" src="images/${s.id}.jpg" alt="" width="64" height="36" loading="lazy">${s.name}<small>${s.port === 'San Diego' ? 'San Diego' : 'LA'} · ${s.dates.split(' – ')[0]}${lead ? ' · in the lead' : ''}</small></span>
+      <span class="vname">${thumb(s)}${s.name}<small>${s.port} · ${s.dates.split(' – ')[0]}${lead ? ' · in the lead' : ''}</small></span>
       <span class="vbtns"><span class="vcount">${total}</span><a class="btn" href="${voteUrl(s)}" target="_blank" rel="noopener" aria-label="Vote for ${s.name} on GitHub">Vote</a></span>
       <span class="vbar" aria-hidden="true"><i style="width:${gh / max * 100}%"></i><i style="width:${tx / max * 100}%"></i></span>
       ${who || tx ? `<p class="vwho">${who ? 'GitHub: ' + who : ''}${who && tx ? ' · ' : ''}${tx ? tx + ' by text (added on this device)' : ''}</p>` : ''}
     </li>`;
-  }).join('');
+  }).join('') + (hidden.length ? `<li class="fine" style="margin:0">Hidden by your filters: ${hidden.map(c => `${c.s.name} (${c.gh + c.tx})`).join(', ')}.</li>` : '');
   document.getElementById('tally-list').innerHTML = SHIPS.map(s => `<li><span>${s.name}</span><button type="button" data-tally="${s.id}" data-d="-1" aria-label="Remove a text vote for ${s.name}">−</button><b>${Number(local[s.id]) || 0}</b><button type="button" data-tally="${s.id}" data-d="1" aria-label="Add a text vote for ${s.name}">+</button></li>`).join('');
 }
 function textMsg(){
@@ -517,7 +725,7 @@ function renderText(){
   document.getElementById('tv-msg').textContent = m;
   document.getElementById('tv-sms').href = 'sms:?&body=' + encodeURIComponent(m);
 }
-document.getElementById('tv-ship').innerHTML = SHIPS.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+document.getElementById('tv-ship').innerHTML = `<optgroup label="Florida (drive)">${SHIPS.filter(s => s.drive).map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</optgroup><optgroup label="California (fly)">${SHIPS.filter(s => !s.drive).map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</optgroup>`;
 document.getElementById('tv-name').addEventListener('input', renderText);
 document.getElementById('tv-ship').addEventListener('change', renderText);
 document.getElementById('tv-copy').addEventListener('click', async e => {
@@ -534,23 +742,29 @@ document.addEventListener('click', e => {
 });
 
 function render(){
-  const rows = SHIPS.map(s => ({s, c: calc(s)}));
-  const cheapest = rows.reduce((a, b) => b.c.all < a.c.all ? b : a);
-  document.getElementById('gt-n').textContent = money(cheapest.c.all);
-  document.getElementById('gt-s').textContent = `Cheapest all-in: ${cheapest.s.name} · ${st.n} people, ${CAB[st.cab]}`;
-  document.getElementById('chips').innerHTML = rows.map(({s, c}) => `<a class="chip" href="#${s.id}" style="--pc:${s.color}"><span class="chip-dot"></span><span class="chip-l">${s.name} · ${s.port === 'San Diego' ? 'SD' : 'LA'}</span><span class="chip-v">${money(c.all)}</span></a>`).join('');
-  document.getElementById('ships').innerHTML = `<div style="display:flex;flex-direction:column;gap:28px">${SHIPS.map(renderShip).join('')}</div>`;
+  const list = shown();
+  const rows = list.map(s => ({s, c: calc(s)})).sort((a, b) => a.c.all - b.c.all);
+  const desc = `${st.n} people, ${CAB[st.cab]}`;
+  document.getElementById('count').textContent = `Showing ${list.length} of ${SHIPS.length} cruises`;
+  if(rows.length){
+    document.getElementById('gt-n').textContent = money(rows[0].c.all);
+    document.getElementById('gt-s').textContent = `Cheapest all-in: ${rows[0].s.name} · ${desc}`;
+  } else { document.getElementById('gt-n').textContent = '—'; document.getElementById('gt-s').textContent = 'No cruises match'; }
+  document.getElementById('chips').innerHTML = rows.map(({s, c}) => `<a class="chip" href="#${s.id}" style="--pc:${s.color}"><span class="chip-dot"></span><span class="chip-l">${s.name} · ${where(s)}</span><span class="chip-v">${money(c.all)}</span></a>`).join('');
+  document.getElementById('ships').innerHTML = rows.length
+    ? `<div style="display:flex;flex-direction:column;gap:28px">${rows.map(r => renderShip(r.s)).join('')}</div>`
+    : `<p class="panel fine" style="margin:0">Nothing matches. California has no ships 5 years old or newer that week, so try “All” or “Florida”.</p>`;
   document.getElementById('cmp-sub').textContent = `For ${st.n} people in ${st.cab === 'inside' ? 'an' : 'a'} ${CAB[st.cab]} cabin, cheapest first. Must-pay is the cruise plus getting there. All-in adds soda, Wi-Fi and excursions.`;
-  document.getElementById('cmp').innerHTML = rows.slice().sort((a, b) => a.c.all - b.c.all).map(({s, c}) => `<tr style="--pc:${s.color}"><td><span class="dot"></span><b>${s.name}</b><br><span style="color:var(--muted);font-size:12px">${s.nights} nights · built ${s.built.match(/\d{4}/)[0]}</span></td><td>${s.port}, ${s.dates.split(' – ')[0]}</td><td>${s.thanks}</td><td class="n">${money(c.must)}</td><td class="n"><b>${money(c.all)}</b></td><td class="n">${money(c.pp)}</td></tr>`).join('');
-  for (const [id, key] of [['ppl', 'n'], ['cab', 'cab']]) for (const b of document.querySelectorAll(`#${id} button`)) b.setAttribute('aria-pressed', String(String(st[key]) === b.dataset.v));
+  document.getElementById('cmp').innerHTML = rows.map(({s, c}) => `<tr style="--pc:${s.color}"><td><span class="dot"></span><b>${s.name}</b><br><span style="color:var(--muted);font-size:12px">${s.nights} nights · ${s.built.match(/\d{4}/) ? (s.built.startsWith('Built') ? 'built ' : 'new ') + s.built.match(/\d{4}/)[0] : ''}</span></td><td>${s.port}, ${s.dates.split(' – ')[0]}</td><td>${s.thanks}</td><td class="n">${money(c.must)}</td><td class="n"><b>${money(c.all)}</b></td><td class="n">${money(c.pp)}</td></tr>`).join('');
+  for (const [id, key] of [['ppl', 'n'], ['cab', 'cab'], ['reg', 'reg'], ['age', 'age']]) for (const b of document.querySelectorAll(`#${id} button`)) b.setAttribute('aria-pressed', String(String(st[key]) === b.dataset.v));
   try{ localStorage.setItem('tg27', JSON.stringify(st)); }catch(e){}
+  renderVotes();
 }
 
-document.getElementById('ppl').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; st.n = Number(b.dataset.v); render(); });
-document.getElementById('cab').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; st.cab = b.dataset.v; render(); });
+for (const [id, key, num] of [['ppl', 'n', true], ['cab', 'cab'], ['reg', 'reg'], ['age', 'age']])
+  document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; st[key] = num ? Number(b.dataset.v) : b.dataset.v; render(); });
 render();
 renderText();
-renderVotes();
 loadVotes();
 }
 </script>
