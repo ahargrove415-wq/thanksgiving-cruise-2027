@@ -199,7 +199,7 @@ html{scroll-behavior:smooth}
       <div class="ctl"><span class="ctl-l" id="ppl-l">How many people</span>
         <div class="seg" role="group" aria-labelledby="ppl-l" id="ppl"><button data-v="1" aria-pressed="false">1</button><button data-v="2" aria-pressed="true">2</button><button data-v="3" aria-pressed="false">3</button><button data-v="4" aria-pressed="false">4</button></div></div>
       <div class="ctl"><span class="ctl-l" id="cab-l">Cabin type</span>
-        <div class="seg" role="group" aria-labelledby="cab-l" id="cab"><button data-v="inside" aria-pressed="true">Inside</button><button data-v="ocean" aria-pressed="false">Ocean view</button><button data-v="balcony" aria-pressed="false">Balcony</button></div></div>
+        <div class="seg" role="group" aria-labelledby="cab-l" id="cab"><button data-v="inside" aria-pressed="true">Inside</button><button data-v="ocean" aria-pressed="false">Ocean view</button><button data-v="balcony" aria-pressed="false">Balcony</button><button data-v="suite" aria-pressed="false">Suite</button></div></div>
       <div class="ctl"><span class="ctl-l" id="reg-l">Leaving from</span>
         <div class="seg" role="group" aria-labelledby="reg-l" id="reg"><button data-v="all" aria-pressed="true">All</button><button data-v="fl" aria-pressed="false">Florida (drive)</button><button data-v="ca" aria-pressed="false">California (fly)</button></div></div>
       <div class="ctl"><span class="ctl-l" id="age-l">Ship age</span>
@@ -255,6 +255,7 @@ html{scroll-behavior:smooth}
       <li><b>Driving to Florida is the big money saver.</b> Gas, parking and one hotel night cost the same whether it's 2 people or 4, while flights to California go up with every person.</li>
       <li><b>Drive times from Atlanta:</b> Port Canaveral is about 6½ hours. Fort Lauderdale and Miami are about 9½ to 10. Gas is figured at 25 mpg and $3.10 a gallon.</li>
       <li><b>Going solo costs more per person.</b> Most cruise lines charge one person about double the per-person fare for a regular cabin, so that's what the 1-person totals use. Norwegian, MSC World America and Sun Princess sell solo cabins that can cost less.</li>
+      <li><b>Suite prices are the cheapest suite on each ship</b>, usually a mini or junior suite. Some suites come with perks like drinks or Wi-Fi, so the extras could cost less than shown. Disney’s suites (called Concierge) cost about 2 to 2½ times a verandah.</li>
       <li><b>People 3 and 4 are priced like people 1 and 2.</b> Kids sharing your cabin usually cost less, so the 3- and 4-person totals are a worst case. Get a real quote for your group.</li>
       <li><b>Flights are the biggest guess for California.</b> Atlanta to LA or San Diego normally runs about $340 to $617 round trip, and Thanksgiving week sits at the high end, so I used $550 each. The Sunday after Thanksgiving is one of the busiest flying days of the year.</li>
       <li><b>Get there the day before.</b> Every total includes one hotel night, because traffic or a delayed flight on sailing day can mean missing the ship.</li>
@@ -487,7 +488,7 @@ const SHIPS = [
    dates:'Sun Nov 21 – Sun Nov 28', nights:7, built:'Built 2019',
    fares:{inside:759, ocean:969, balcony:1019},
    fareNote:'Price from iCruise, with taxes and fees.',
-   fareWarn:'Other sites list inside cabins at $989 to $1,010. Ask whether the cheaper price still includes the Free at Sea perks.',
+   fareWarn:'Other sites list inside cabins at $989 to $1,010. Ask whether the cheaper price still includes the Free at Sea perks.', fareWarnCab:'inside',
    fly:'Fly into LAX Sat Nov 20, home Sun Nov 28', hotel:200, hotelNote:'San Pedro or near LAX, one room.',
    rides:130, ridesNote:'LAX to the hotel, hotel to the port, then the port back to LAX.',
    ports:3, credit:150, excNote:'One tour each in Cabo, Mazatlán and Puerto Vallarta, minus Free at Sea’s $50 credit per port for the first person on the booking.',
@@ -533,7 +534,20 @@ const SHIPS = [
    warn:'Pricey for only 5 nights and 2 ports.',
    book:'https://disneycruise.disney.go.com/ships/wonder/', src:'https://www.affordabletours.com/cruises/s/196094271123', srcName:'AffordableTours'}
 ];
-for(const s of SHIPS){ const L = LINE[s.line] || {}; for(const k of ['tip','tipNote','soda','sodaNote','wifi','wifiNote','solo']) if(s[k] === undefined) s[k] = L[k]; s.drive = s.region === 'fl'; }
+/* Cheapest suite on each ship, per person with 2 in the room */
+const SUITE = {
+  starprincess:[1149], sunprincess:[1479], worldatlantic:[1908], worldamerica:[1598], festivale:[1874],
+  aqua:[2699], luna:[2799], aura:[2839], legendseas:[3255],
+  starseas:[4102, 'Cruise Timetables calls its cheapest suite “Deluxe.”'],
+  hero:[4183],
+  treasure:[10216.50, 'Disney’s cheapest suite level is Concierge. Cruise Timetables lists $20,433 for two.'],
+  carnivallegend:[1523], crown:[1399],
+  discovery:[2299, 'Suite price from CruiseCheap. CruiseSheet says this suite has run $1,500 to $2,389.'],
+  encore:[1229], navigator:[2171, 'Suite price from iCruise, with taxes and fees.'],
+  koningsdam:[1929, 'This is a Vista Suite.'],
+  wonder:[4955, 'Disney’s cheapest suite level is Concierge.']
+};
+for(const s of SHIPS){ const L = LINE[s.line] || {}; s.fares.suite = SUITE[s.id][0]; s.suiteNote = SUITE[s.id][1] || ''; for(const k of ['tip','tipNote','soda','sodaNote','wifi','wifiNote','solo']) if(s[k] === undefined) s[k] = L[k]; s.drive = s.region === 'fl'; }
 
 const CC = {
   'CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/', 'CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/',
@@ -575,7 +589,8 @@ function photo(s){
 }
 const thumb = s => PHOTOS[s.id] ? `<img class="vthumb" src="images/${s.id}.jpg" alt="" width="64" height="36" loading="lazy">` : `<span class="vthumb vph" style="--pc:${s.color}" aria-hidden="true">${ICON.ship}</span>`;
 
-const CAB = {inside:'inside', ocean:'ocean view', balcony:'balcony'};
+const CAB = {inside:'inside', ocean:'ocean view', balcony:'balcony', suite:'suite'};
+const room = c => c === 'suite' ? 'suite' : CAB[c] + ' cabin';
 const REG = {all:'All', fl:'Florida', ca:'California'};
 const st = {n:2, cab:'inside', reg:'all', age:'any'};
 try{ const s = JSON.parse(localStorage.getItem('tg27') || 'null');
@@ -609,13 +624,15 @@ function item(num, s, name, qty, note, amt, warn){
 function cat(color, icon, title, count, body, footLabel, footVal){
   return `<section class="cat" style="--cc:${color}"><header class="chead"><span class="cicon">${icon}</span><h3>${title}</h3><span class="ccount">${count}</span></header><ol class="items">${body}</ol><footer class="cfoot"><span>${footLabel}</span><span class="cfoot-n">${money(footVal)}</span></footer></section>`;
 }
+const fwarn = s => s.fareWarnCab && s.fareWarnCab !== st.cab ? '' : s.fareWarn;
+const fnote = s => st.cab === 'suite' ? `Cheapest suite on the ship. ${s.suiteNote || s.fareNote}` : s.fareNote;
 function getThere(s){ return s.drive ? `Drive down ${dayBefore(s)}, ${PORTS[s.port].hours} from Atlanta` : s.fly; }
 
 function renderShip(s){
   const c = calc(s), n = c.n, ppl = people(n);
   const cruise = (n === 1
-      ? item(1, s, `${s.nights}-night cruise fare, ${CAB[st.cab]} cabin, solo`, `Solo price · about 2 × the ${money(s.fares[st.cab])} per-person fare`, `${s.fareNote} ${s.solo}`, c.fare, s.fareWarn)
-      : item(1, s, `${s.nights}-night cruise fare, ${CAB[st.cab]} cabin`, `× ${ppl} · ${money(s.fares[st.cab])} each`, s.fareNote, c.fare, s.fareWarn))
+      ? item(1, s, `${s.nights}-night cruise fare, ${room(st.cab)}, solo`, `Solo price · about 2 × the ${money(s.fares[st.cab])} per-person fare`, `${fnote(s)} ${s.solo}`, c.fare, fwarn(s))
+      : item(1, s, `${s.nights}-night cruise fare, ${room(st.cab)}`, `× ${ppl} · ${money(s.fares[st.cab])} each`, fnote(s), c.fare, fwarn(s)))
     + item(2, s, 'Crew tips', `${money(s.tip)} a night × ${s.nights} nights × ${ppl}`, s.tipNote, c.tips);
   let travel;
   if(s.drive){
@@ -759,7 +776,7 @@ function render(){
   document.getElementById('ships').innerHTML = rows.length
     ? `<div style="display:flex;flex-direction:column;gap:28px">${rows.map(r => renderShip(r.s)).join('')}</div>`
     : `<p class="panel fine" style="margin:0">Nothing matches. California has no ships 5 years old or newer that week, so try “All” or “Florida”.</p>`;
-  document.getElementById('cmp-sub').textContent = `For ${people(st.n)} in ${st.cab === 'inside' ? 'an' : 'a'} ${CAB[st.cab]} cabin, cheapest first. Must-pay is the cruise plus getting there. All-in adds soda, Wi-Fi and excursions.`;
+  document.getElementById('cmp-sub').textContent = `For ${people(st.n)} in ${st.cab === 'inside' ? 'an' : 'a'} ${room(st.cab)}, cheapest first. Must-pay is the cruise plus getting there. All-in adds soda, Wi-Fi and excursions.`;
   document.getElementById('cmp').innerHTML = rows.map(({s, c}) => `<tr style="--pc:${s.color}"><td><span class="dot"></span><b>${s.name}</b><br><span style="color:var(--muted);font-size:12px">${s.nights} nights · ${s.built.match(/\d{4}/) ? (s.built.startsWith('Built') ? 'built ' : 'new ') + s.built.match(/\d{4}/)[0] : ''}</span></td><td>${s.port}, ${s.dates.split(' – ')[0]}</td><td>${s.thanks}</td><td class="n">${money(c.must)}</td><td class="n"><b>${money(c.all)}</b></td><td class="n">${money(c.pp)}</td></tr>`).join('');
   for (const [id, key] of [['ppl', 'n'], ['cab', 'cab'], ['reg', 'reg'], ['age', 'age']]) for (const b of document.querySelectorAll(`#${id} button`)) b.setAttribute('aria-pressed', String(String(st[key]) === b.dataset.v));
   try{ localStorage.setItem('tg27', JSON.stringify(st)); }catch(e){}
