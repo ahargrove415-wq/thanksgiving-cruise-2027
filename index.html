@@ -197,7 +197,7 @@ html{scroll-behavior:smooth}
     <nav class="chips" id="chips" aria-label="All-in totals by ship"></nav>
     <div class="controls">
       <div class="ctl"><span class="ctl-l" id="ppl-l">How many people</span>
-        <div class="seg" role="group" aria-labelledby="ppl-l" id="ppl"><button data-v="2" aria-pressed="true">2</button><button data-v="3" aria-pressed="false">3</button><button data-v="4" aria-pressed="false">4</button></div></div>
+        <div class="seg" role="group" aria-labelledby="ppl-l" id="ppl"><button data-v="1" aria-pressed="false">1</button><button data-v="2" aria-pressed="true">2</button><button data-v="3" aria-pressed="false">3</button><button data-v="4" aria-pressed="false">4</button></div></div>
       <div class="ctl"><span class="ctl-l" id="cab-l">Cabin type</span>
         <div class="seg" role="group" aria-labelledby="cab-l" id="cab"><button data-v="inside" aria-pressed="true">Inside</button><button data-v="ocean" aria-pressed="false">Ocean view</button><button data-v="balcony" aria-pressed="false">Balcony</button></div></div>
       <div class="ctl"><span class="ctl-l" id="reg-l">Leaving from</span>
@@ -206,7 +206,7 @@ html{scroll-behavior:smooth}
         <div class="seg" role="group" aria-labelledby="age-l" id="age"><button data-v="any" aria-pressed="true">Any age</button><button data-v="new" aria-pressed="false">5 years old or newer</button></div></div>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
-    <div class="key"><span>Everyone shares one cabin.</span><span><b class="k-warn">Orange notes</b> are heads-ups.</span><span><b>Est.</b> means my guess, not a quoted price.</span><span>Prices checked Nov 29, 2026.</span></div>
+    <div class="key"><span>Everyone shares one cabin. Solo is priced at about 2× the per-person fare.</span><span><b class="k-warn">Orange notes</b> are heads-ups.</span><span><b>Est.</b> means my guess, not a quoted price.</span><span>Prices checked Nov 29, 2026.</span></div>
   </header>
 
   <section class="panel vote" id="vote">
@@ -254,6 +254,7 @@ html{scroll-behavior:smooth}
     <ul class="tips">
       <li><b>Driving to Florida is the big money saver.</b> Gas, parking and one hotel night cost the same whether it's 2 people or 4, while flights to California go up with every person.</li>
       <li><b>Drive times from Atlanta:</b> Port Canaveral is about 6½ hours. Fort Lauderdale and Miami are about 9½ to 10. Gas is figured at 25 mpg and $3.10 a gallon.</li>
+      <li><b>Going solo costs more per person.</b> Most cruise lines charge one person about double the per-person fare for a regular cabin, so that's what the 1-person totals use. Norwegian, MSC World America and Sun Princess sell solo cabins that can cost less.</li>
       <li><b>People 3 and 4 are priced like people 1 and 2.</b> Kids sharing your cabin usually cost less, so the 3- and 4-person totals are a worst case. Get a real quote for your group.</li>
       <li><b>Flights are the biggest guess for California.</b> Atlanta to LA or San Diego normally runs about $340 to $617 round trip, and Thanksgiving week sits at the high end, so I used $550 each. The Sunday after Thanksgiving is one of the busiest flying days of the year.</li>
       <li><b>Get there the day before.</b> Every total includes one hotel night, because traffic or a delayed flight on sailing day can mean missing the ship.</li>
@@ -343,12 +344,12 @@ const PORTS = {
   'Miami': {miles:1330, hours:'about 10 hours', park:35, hotel:200, hotelNote:'Downtown Miami near the port, one room.'}
 };
 const LINE = {
-  'Princess':{tip:18, tipNote:'Princess standard rate.', soda:17.69, sodaNote:'Classic Soda Package, $14.99 a day plus the 18% service charge.', wifi:24.99, wifiNote:'MedallionNet Classic for the whole trip, one device.'},
-  'Royal Caribbean':{tip:18.50, tipNote:'Royal Caribbean standard rate.', soda:15, sodaNote:'Classic Soda Package usually runs about $13 to $18 a day, with the tip included.', wifi:28.99, wifiNote:'VOOM Surf & Stream, one device, about $28.99 a day.'},
-  'Norwegian':{tip:20, tipNote:'Norwegian standard service charge.', soda:12.50, sodaNote:'Soda package, per person per day. Adults who want the Free at Sea open bar pay a required $28.50 a day in tips for it.', wifi:0, wifiNote:'Free at Sea comes with a Wi-Fi package. Faster streaming Wi-Fi costs extra.'},
-  'Disney':{tip:16, tipNote:'Disney’s recommended rate, charged for kids too.', soda:0, sodaNote:'Free. Disney includes soft drinks at the drink stations and with meals.', wifi:30, wifiNote:'Internet Package, one device. Buying for the whole cruise can save up to 20%.'},
-  'Carnival':{tip:17, tipNote:'Carnival’s standard daily rate.', soda:14.38, sodaNote:'Bottomless Bubbles, $11.99 a day for adults plus the 20% service charge. Kids pay less ($6.95 plus the charge). Carnival starts changing these prices by sailing on Dec 1, 2026.', wifi:23.80, wifiNote:'Value Wi-Fi plan, one device. The kids’ Social plan is $20.40 a day.'},
-  'MSC':{tip:17, tipNote:'MSC’s daily service charge.', soda:22, sodaNote:'About $22 a day each for MSC’s kids’ drink package (est.).', wifi:16, wifiNote:'Browse package, about $16 a day on a 7-night cruise, one device. MSC sells it for the whole trip.'}
+  'Princess':{tip:18, tipNote:'Princess standard rate.', soda:17.69, sodaNote:'Classic Soda Package, $14.99 a day plus the 18% service charge.', wifi:24.99, wifiNote:'MedallionNet Classic for the whole trip, one device.', solo:'Princess’s single supplement runs 100% to 200% in a regular cabin, depending on the sailing. Sun Princess also has solo cabins.'},
+  'Royal Caribbean':{tip:18.50, tipNote:'Royal Caribbean standard rate.', soda:15, sodaNote:'Classic Soda Package usually runs about $13 to $18 a day, with the tip included.', wifi:28.99, wifiNote:'VOOM Surf & Stream, one device, about $28.99 a day.', solo:'Royal Caribbean’s single supplement runs 100% to 200%, depending on the sailing. Some of its ships have solo cabins.'},
+  'Norwegian':{tip:20, tipNote:'Norwegian standard service charge.', soda:12.50, sodaNote:'Soda package, per person per day. Adults who want the Free at Sea open bar pay a required $28.50 a day in tips for it.', wifi:0, wifiNote:'Free at Sea comes with a Wi-Fi package. Faster streaming Wi-Fi costs extra.', solo:'Every Norwegian ship has solo cabins priced for one, so a real solo price will likely be lower than this. Encore, Aqua and Luna also have Studio cabins with a lounge just for solo cruisers.'},
+  'Disney':{tip:16, tipNote:'Disney’s recommended rate, charged for kids too.', soda:0, sodaNote:'Free. Disney includes soft drinks at the drink stations and with meals.', wifi:30, wifiNote:'Internet Package, one device. Buying for the whole cruise can save up to 20%.', solo:'Disney has no solo cabins, and one person pays double the per-person fare.'},
+  'Carnival':{tip:17, tipNote:'Carnival’s standard daily rate.', soda:14.38, sodaNote:'Bottomless Bubbles, $11.99 a day for adults plus the 20% service charge. Kids pay less ($6.95 plus the charge). Carnival starts changing these prices by sailing on Dec 1, 2026.', wifi:23.80, wifiNote:'Value Wi-Fi plan, one device. The kids’ Social plan is $20.40 a day.', solo:'Carnival has no solo cabins, so plan on paying for two.'},
+  'MSC':{tip:17, tipNote:'MSC’s daily service charge.', soda:22, sodaNote:'About $22 a day each for MSC’s kids’ drink package (est.).', wifi:16, wifiNote:'Browse package, about $16 a day on a 7-night cruise, one device. MSC sells it for the whole trip.', solo:'MSC’s single supplement runs 50% to 200% in a regular cabin. MSC World America also has solo studio cabins with no extra charge.'}
 };
 const SHIPS = [
   /* ---------- Florida, drive down ---------- */
@@ -510,7 +511,7 @@ const SHIPS = [
    fares:{inside:1009, ocean:1249, balcony:1429},
    fareNote:'Price from Cruise Timetables. AffordableTours shows inside from $988 with taxes.',
    fareWarn:'Cruise Timetables doesn’t say whether taxes are in its price. Confirm when you get a quote.',
-   tip:18, tipNote:'Holland America crew appreciation.',
+   tip:18, tipNote:'Holland America crew appreciation.', solo:'Holland America has studio cabins for solo cruisers on some ships. Otherwise expect to pay about double.',
    fly:'Fly into San Diego Fri Nov 19, home Sat Nov 27', hotel:220, hotelNote:'Downtown San Diego near the pier, one room.',
    rides:60, ridesNote:'Airport to the hotel, hotel to the pier, then the pier back to the airport.',
    soda:9.60, sodaNote:'Coca-Cola package, $8 a day plus the 20% service charge.',
@@ -532,7 +533,7 @@ const SHIPS = [
    warn:'Pricey for only 5 nights and 2 ports.',
    book:'https://disneycruise.disney.go.com/ships/wonder/', src:'https://www.affordabletours.com/cruises/s/196094271123', srcName:'AffordableTours'}
 ];
-for(const s of SHIPS){ const L = LINE[s.line] || {}; for(const k of ['tip','tipNote','soda','sodaNote','wifi','wifiNote']) if(s[k] === undefined) s[k] = L[k]; s.drive = s.region === 'fl'; }
+for(const s of SHIPS){ const L = LINE[s.line] || {}; for(const k of ['tip','tipNote','soda','sodaNote','wifi','wifiNote','solo']) if(s[k] === undefined) s[k] = L[k]; s.drive = s.region === 'fl'; }
 
 const CC = {
   'CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/', 'CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/',
@@ -578,7 +579,7 @@ const CAB = {inside:'inside', ocean:'ocean view', balcony:'balcony'};
 const REG = {all:'All', fl:'Florida', ca:'California'};
 const st = {n:2, cab:'inside', reg:'all', age:'any'};
 try{ const s = JSON.parse(localStorage.getItem('tg27') || 'null');
-  if(s){ if([2,3,4].includes(s.n)) st.n = s.n; if(CAB[s.cab]) st.cab = s.cab; if(REG[s.reg]) st.reg = s.reg; if(['any','new'].includes(s.age)) st.age = s.age; } }catch(e){}
+  if(s){ if([1,2,3,4].includes(s.n)) st.n = s.n; if(CAB[s.cab]) st.cab = s.cab; if(REG[s.reg]) st.reg = s.reg; if(['any','new'].includes(s.age)) st.age = s.age; } }catch(e){}
 const shown = () => SHIPS.filter(s => (st.reg === 'all' || s.region === st.reg) && (st.age === 'any' || s.young));
 
 const money = v => '$' + v.toLocaleString('en-US', {minimumFractionDigits: Number.isInteger(Math.round(v*100)/100) ? 0 : 2, maximumFractionDigits: 2});
@@ -586,10 +587,12 @@ const r2 = v => Math.round(v*100)/100;
 const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function dayBefore(s){ const [d, m, n] = s.dates.split(' – ')[0].split(' '); return `${DAYS[(DAYS.indexOf(d) + 6) % 7]} ${m} ${Number(n) - 1}`; }
 const where = s => s.drive ? 'FL' : 'CA';
+const SOLO = 2;
+const people = n => n === 1 ? '1 person' : n + ' people';
 
 function calc(s){
   const n = st.n;
-  const fare = s.fares[st.cab] * n, tips = r2(s.tip * s.nights * n);
+  const fare = s.fares[st.cab] * (n === 1 ? SOLO : n), tips = r2(s.tip * s.nights * n);
   let flights = 0, rides = 0, gas = 0, parking = 0, hotel = s.hotel;
   if(s.drive){ const P = PORTS[s.port]; gas = r2(P.miles / MPG * GAS); parking = P.park * (s.nights + 1); hotel = P.hotel; }
   else { flights = FLIGHT * n; rides = n > 2 ? s.rides * 1.5 : s.rides; }
@@ -609,8 +612,10 @@ function cat(color, icon, title, count, body, footLabel, footVal){
 function getThere(s){ return s.drive ? `Drive down ${dayBefore(s)}, ${PORTS[s.port].hours} from Atlanta` : s.fly; }
 
 function renderShip(s){
-  const c = calc(s), n = c.n, ppl = n + ' people';
-  const cruise = item(1, s, `${s.nights}-night cruise fare, ${CAB[st.cab]} cabin`, `× ${ppl} · ${money(s.fares[st.cab])} each`, s.fareNote, c.fare, s.fareWarn)
+  const c = calc(s), n = c.n, ppl = people(n);
+  const cruise = (n === 1
+      ? item(1, s, `${s.nights}-night cruise fare, ${CAB[st.cab]} cabin, solo`, `Solo price · about 2 × the ${money(s.fares[st.cab])} per-person fare`, `${s.fareNote} ${s.solo}`, c.fare, s.fareWarn)
+      : item(1, s, `${s.nights}-night cruise fare, ${CAB[st.cab]} cabin`, `× ${ppl} · ${money(s.fares[st.cab])} each`, s.fareNote, c.fare, s.fareWarn))
     + item(2, s, 'Crew tips', `${money(s.tip)} a night × ${s.nights} nights × ${ppl}`, s.tipNote, c.tips);
   let travel;
   if(s.drive){
@@ -636,7 +641,7 @@ function renderShip(s){
       ${cat('#DB2777', ICON.star, 'Fun extras (optional)', '3 items', extras, 'Extras subtotal', c.extras)}
     </div>
     <div class="ptotal"><span>Must-pay total · cruise + getting there</span><span>${money(c.must)}</span></div>
-    <div class="ptax"><span>All-in with the extras: <b>${money(c.all)}</b></span><span>That's about <b>${money(c.pp)}</b> per person</span></div>
+    <div class="ptax"><span>All-in with the extras: <b>${money(c.all)}</b></span><span>${n === 1 ? 'All for you' : `That's about <b>${money(c.pp)}</b> per person`}</span></div>
     <p class="kids"><b>Kid stuff:</b> ${s.kids}</p>
     ${s.warn ? `<p class="iwarn" style="margin:0">${s.warn}</p>` : ''}
     <p class="links"><a href="${s.src}" target="_blank" rel="noopener">Check today’s price (${s.srcName})</a><a href="${s.book}" target="_blank" rel="noopener">Book on the ${s.line} site</a></p>
@@ -744,7 +749,7 @@ document.addEventListener('click', e => {
 function render(){
   const list = shown();
   const rows = list.map(s => ({s, c: calc(s)})).sort((a, b) => a.c.all - b.c.all);
-  const desc = `${st.n} people, ${CAB[st.cab]}`;
+  const desc = `${people(st.n)}, ${CAB[st.cab]}`;
   document.getElementById('count').textContent = `Showing ${list.length} of ${SHIPS.length} cruises`;
   if(rows.length){
     document.getElementById('gt-n').textContent = money(rows[0].c.all);
@@ -754,7 +759,7 @@ function render(){
   document.getElementById('ships').innerHTML = rows.length
     ? `<div style="display:flex;flex-direction:column;gap:28px">${rows.map(r => renderShip(r.s)).join('')}</div>`
     : `<p class="panel fine" style="margin:0">Nothing matches. California has no ships 5 years old or newer that week, so try “All” or “Florida”.</p>`;
-  document.getElementById('cmp-sub').textContent = `For ${st.n} people in ${st.cab === 'inside' ? 'an' : 'a'} ${CAB[st.cab]} cabin, cheapest first. Must-pay is the cruise plus getting there. All-in adds soda, Wi-Fi and excursions.`;
+  document.getElementById('cmp-sub').textContent = `For ${people(st.n)} in ${st.cab === 'inside' ? 'an' : 'a'} ${CAB[st.cab]} cabin, cheapest first. Must-pay is the cruise plus getting there. All-in adds soda, Wi-Fi and excursions.`;
   document.getElementById('cmp').innerHTML = rows.map(({s, c}) => `<tr style="--pc:${s.color}"><td><span class="dot"></span><b>${s.name}</b><br><span style="color:var(--muted);font-size:12px">${s.nights} nights · ${s.built.match(/\d{4}/) ? (s.built.startsWith('Built') ? 'built ' : 'new ') + s.built.match(/\d{4}/)[0] : ''}</span></td><td>${s.port}, ${s.dates.split(' – ')[0]}</td><td>${s.thanks}</td><td class="n">${money(c.must)}</td><td class="n"><b>${money(c.all)}</b></td><td class="n">${money(c.pp)}</td></tr>`).join('');
   for (const [id, key] of [['ppl', 'n'], ['cab', 'cab'], ['reg', 'reg'], ['age', 'age']]) for (const b of document.querySelectorAll(`#${id} button`)) b.setAttribute('aria-pressed', String(String(st[key]) === b.dataset.v));
   try{ localStorage.setItem('tg27', JSON.stringify(st)); }catch(e){}
